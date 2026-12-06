@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planning tot nieuwjaar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a student's planner, calm and clear
+   IDEA a printed weekly agenda with a December countdown on its cover
+   PICTURE countdown on a cranberry cover band + a habit ribbon grid that fills as you tick
+   COLOUR white paper, ink, cranberry cover, pine for done, gold for today
+   TYPE Archivo 800 display + Archivo text
+   LAYOUT cover band, habit grid, then week columns of day cards; one column on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--card:light-dark(#ffffff,#1b1b1f);--soft:light-dark(#f6f3f1,#202025);--line:light-dark(#e6dfdb,#2e2e35);--ink:light-dark(#17151a,#efecea);--mute:light-dark(#625b60,#a8a2a6);--red:light-dark(#a50f2d,#7d0b22);--pine:light-dark(#0f6a4c,#2fae80);--gold:light-dark(#e3a000,#f0b429);--cell:light-dark(#efe9e6,#26262c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:800}
+button{font:inherit}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;flex:none;cursor:pointer}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cover{background:var(--red);color:#fff}
+.cover h1{font-size:clamp(36px,5.4vw,56px);font-weight:800}
+.cover .lede{margin:10px 0 0;font-size:17px;opacity:.92;max-width:60ch}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:end}
+.next{background:#fff;color:#17151a;border-radius:14px;padding:18px 20px}
+.next .lab{font-size:14px;color:#625b60}
+.next .what{font-size:20px;font-weight:700;margin:2px 0 10px}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.clock div{background:#f6f0ee;border-radius:10px;padding:8px 6px;text-align:center}
+.clock b{display:block;font-size:clamp(28px,4.4vw,42px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.clock span{font-size:13px;color:#625b60}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:22px}
+.chip{border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:10px 12px}
+.chip.fe{background:rgba(255,255,255,.1)}
+.chip b{display:block;font-size:24px;font-weight:800;line-height:1.1;white-space:nowrap}
+.chip span{font-size:13px;display:block;opacity:.9}
+.chip.past{opacity:.5}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--gold);color:#17151a;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}
+.btn:focus-visible,.pill:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band cover">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Planning tot nieuwjaar</h1>
+    <p class="lede">Zondag 6 december t/m 1 januari. Twee weken school en deadlines, daarna kerstvakantie. Woensdag blijft leeg en elke weekdag is 22:15–23:00 speling.</p>
+    <div class="tools">
+     <button class="btn" id="goToday">Naar vandaag</button>
+     <button class="btn ghost" id="goVak">Kerstvakantie</button>
+    </div>
+   </div>
+   <div class="next" aria-live="polite">
+    <div class="lab">Eerstvolgende</div>
+    <div class="what" id="nextWhat">…</div>
+    <div class="clock" id="clock"></div>
+   </div>
+  </div>
+  <div class="chips" id="chips"></div>
+ </div>
+</header>
+
+<style>
+.habits{border-bottom:1px solid var(--line)}
+.hhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px}
+.tot{display:flex;flex-wrap:wrap;gap:22px}
+.tot div{font-size:14px;color:var(--mute)}
+.tot b{display:block;font-size:28px;font-weight:800;color:var(--ink);line-height:1.1;white-space:nowrap}
+.grid{display:grid;grid-template-columns:7.5em repeat(27,minmax(14px,1fr));gap:3px;min-width:560px;align-items:center}
+.grid .rl{font-size:14px;color:var(--mute);white-space:nowrap}
+.grid .c{height:24px;border-radius:4px;background:var(--cell)}
+.grid .c.na{background:transparent;border:1px dashed var(--line)}
+.grid .c.td{box-shadow:0 0 0 2px var(--gold)}
+.grid .dh{font-size:13px;color:var(--mute);text-align:center}
+.grid .dh.sun{color:var(--red);font-weight:700}
+.hnote{font-size:14px;color:var(--mute);margin:12px 0 0;max-width:80ch}
+</style>
+<section class="band habits">
+ <div class="wrap">
+  <div class="hhead">
+   <h2>Elke dag</h2>
+   <div class="tot" id="tot"></div>
+  </div>
+  <div class="scroll"><div class="grid" id="hgrid"></div></div>
+  <p class="hnote">Push-ups starten maandag 7 december op 20 en gaan om de 2 dagen +2 omhoog, tot 44 op nieuwjaar. In sets mag. Zwaar? Herhaal het getal van gisteren, dat telt ook. Water: 4 × 0,5 L = 2 L per dag. Tip voor brightnews.online: maak de posts per paar dagen tegelijk en plan ze in (Meta Business Suite voor Instagram + Facebook, LinkedIn heeft zelf een planfunctie). Het dagvinkje is dan gewoon checken of hij live staat.</p>
+ </div>
+</section>
+
+<style>
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{background:var(--soft);border-radius:14px;padding:18px 20px}
+.box h3{font-size:19px;font-weight:700;margin-bottom:8px}
+.box ol,.box ul{margin:0;padding-left:1.2em}
+.box li{margin:4px 0}
+.box details summary{cursor:pointer;font-weight:600;min-height:32px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;color:#fff;white-space:nowrap;vertical-align:1px}
+.t-ux{background:#6a3fc8}.t-ui{background:#1a5fd0}.t-dv{background:#c2410c}.t-pm{background:#0f766e}.t-wpl{background:#8a5a00}.t-stage{background:#4b5563}.t-les{background:#9a1b44}
+@media(max-width:760px){.info{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-bottom:0">
+ <div class="wrap info">
+  <div class="box">
+   <h3>Als iets uitloopt</h3>
+   <ol>
+    <li>Eerst de woensdagavond gebruiken, daarna 22:15–23:00.</li>
+    <li>Volgorde bij krapte: UX-testen + werkplekleren (13/12) → Data vis, UI v3 en PM-groepswerk (20/12) → PM-studie.</li>
+    <li>Niet af? Laat het vinkje leeg en zet het op de eerstvolgende woensdag.</li>
+    <li>Eerlijk: de weekenden van 12–13 en 19–20 zijn vol. Daar zit de speling vooral in de woensdagen en de avonden.</li>
+   </ol>
+   <div class="legend"><span class="tag t-ux">UX</span><span class="tag t-ui">UI</span><span class="tag t-dv">Data vis</span><span class="tag t-pm">PM</span><span class="tag t-wpl">Werkplekleren</span><span class="tag t-stage">Stage</span><span class="tag t-les">In de les</span></div>
+  </div>
+  <div class="box">
+   <h3>Wat ik verschoven heb</h3>
+   <details>
+    <summary>Ten opzichte van je ruwe UI- en Data vis-planning</summary>
+    <ul>
+     <li>Ma 7 is vol: UX-testen deel 2, Data vis AI-controle en de start van werkplekleren. Daarom staat de UI-feedback in één blok op di 8. Pricing desktop start do 10.</li>
+     <li>Woensdagtaken weg: hoofdinzicht + moodboard → vr 11, Pricing afmaken → ma 14, Data vis feedback verwerken → do 17, SaaS mobiel S1/S2/S4-E → za 19.</li>
+     <li>Za 12 gaat deels naar de nieuwe UX-testen (deadline 13/12), daarom stijlgids + deck v1 samen op zo 13.</li>
+     <li>Contact desktop → di 15, app shell mobiel → za 19. UI-mobiel valt op za 19, wat in je UI-plan speling was.</li>
+     <li>Data vis inleveren → zo 20 (deadline 20/12), zodat za 19 helemaal voor UI-mobiel is.</li>
+     <li>PM-groepswerk (±3 u) in de laatste week, vr 18 + zo 20.</li>
+    </ul>
+   </details>
+  </div>
+ </div>
+</section>
+
+<style>
+.week h2{margin-bottom:6px}
+.wsub{color:var(--mute);margin:0 0 18px;font-size:15px}
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;scroll-margin-top:16px}
+.day.today{border:2px solid var(--gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 22%,transparent)}
+.day.done{border-color:var(--pine)}
+.dhd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.dhd h3{font-size:22px;font-weight:800}
+.dhd h3 small{font-size:15px;font-weight:500;color:var(--mute);margin-left:6px;letter-spacing:0}
+.badge{font-size:13px;font-weight:700;background:var(--gold);color:#17151a;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:3px}
+.cnt{font-size:14px;color:var(--mute);white-space:nowrap}
+.bar{height:6px;background:var(--cell);border-radius:6px;margin:8px 0 12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pine);transition:width .3s}
+.hab{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:12px;border-bottom:1px dashed var(--line);margin-bottom:10px}
+.pill{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 11px;border-radius:999px;background:var(--soft);font-size:14px;cursor:pointer;white-space:nowrap}
+.pill.pu{font-weight:700}
+.wlab{font-size:13px;color:var(--mute);width:100%;margin-top:2px}
+.tasks{list-style:none;margin:0;padding:0}
+.tasks>li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:8px 0;border-top:1px solid var(--line)}
+.tasks>li:first-child{border-top:0}
+.tm{font-weight:700;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:1px;min-width:6.6em}
+.tk{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.tk input{margin-top:2px}
+.tk span{flex:1}
+.sub{list-style:none;margin:6px 0 0 30px;padding:0;font-size:15px;color:var(--mute)}
+.sub li{margin:4px 0}
+.sub label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.sub input{width:18px;height:18px;margin-top:2px}
+.spel{color:var(--mute);font-style:italic}
+.tasks li.ok .tk span{text-decoration:line-through;color:var(--mute)}
+.day.wed{background:repeating-linear-gradient(135deg,var(--soft) 0 10px,var(--card) 10px 20px);border-style:dashed}
+.wedtxt{font-size:20px;font-weight:700;margin:4px 0 4px}
+.dnote{font-size:14px;color:var(--mute);margin:0 0 8px}
+@media(max-width:760px){.days{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.tasks>li{grid-template-columns:minmax(0,1fr)}.tm{min-width:0}}
+</style>
+<section class="band week" id="w1"><div class="wrap">
+ <h2>Week 1 · 6 – 13 december</h2>
+ <p class="wsub" id="w1p">Deadlines zondag 13/12: alle UX-testen PE3 en werkplekleren (2 problemen).</p>
+ <div class="days" id="days1"></div>
+</div></section>
+
+<section class="band week" id="w2" style="padding-top:0"><div class="wrap">
+ <h2>Week 2 · 14 – 20 december</h2>
+ <p class="wsub" id="w2p">Zondag 20/12: Data vis, UI v3 en PM-groepswerk inleveren.</p>
+ <div class="days" id="days2"></div>
+</div></section>
+
+<style>
+.vak{background:var(--soft)}
+.vlist{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vlist li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.vlist label{display:flex;gap:12px;align-items:flex-start;font-size:18px;font-weight:600;cursor:pointer}
+.vlist small{display:block;font-size:14px;font-weight:400;color:var(--mute);margin-top:2px}
+.vlist li.ok label{color:var(--mute)}
+.vlist li{position:relative}
+.del{position:absolute;top:8px;right:8px;min-width:36px;min-height:36px;border:0;background:transparent;color:var(--mute);font-size:20px;cursor:pointer;border-radius:8px}
+.del:hover{background:var(--soft)}
+.addf{margin:-14px 0 28px}
+.addf label{display:block;font-weight:600;margin-bottom:6px}
+.addf div{display:flex;gap:8px;flex-wrap:wrap}
+.addf input{flex:1 1 220px;font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.vdays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vdays .day{padding:12px 14px}
+.vdays .dhd h3{font-size:18px}
+.vdays .hab{border:0;margin:0;padding:6px 0 0}
+@media(max-width:760px){.vlist,.vdays{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band vak" id="vak"><div class="wrap">
+ <h2>Kerstvakantie · 21 dec – 1 jan</h2>
+ <p class="wsub">Geen vast rooster, gewoon afvinken wanneer het past. De dagelijkse dingen lopen door.</p>
+ <ul class="vlist" id="vlist"></ul>
+ <form class="addf" id="addf"><label for="addi">Eigen punt toevoegen</label><div><input id="addi" type="text" placeholder="bv. PM H06 studeren" maxlength="120"><button class="btn" type="submit">Toevoegen</button></div></form>
+ <h2 style="font-size:24px;margin-bottom:12px">Elke dag in de vakantie</h2>
+ <div class="vdays" id="vdays"></div>
+</div></section>
+
+<style>
+footer{font-size:14px;color:var(--mute)}
+</style>
+<footer class="band"><div class="wrap">Je vinkjes worden in deze browser bewaard. Op een ander apparaat of in privémodus begin je met een lege lijst.</div></footer>
+
+<script>
+{
+const KEY='planning-nieuwjaar-v1';
+let st={};
+try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const mk=s=>{const p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2])};
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const DN=['zo','ma','di','wo','do','vr','za'];
+const DAY=['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'];
+const MON=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+const START=mk('2026-12-06'),HAB0=mk('2026-12-07'),VAK=mk('2026-12-21'),END=mk('2027-01-01');
+const push=d=>{const n=Math.round((d-HAB0)/864e5);return n<0?0:20+2*Math.floor(n/2)};
+const schoolDay=d=>d<VAK&&d.getDay()>0&&d.getDay()<6;
+const WL=d=>schoolDay(d)?['voor de pauze','in de pauze','na de pauze','voor de avond']:['ochtend','middag','namiddag','avond'];
+
+const H1=['Wat is een project, programma en product?','Projectmatig werken vs. operations','Interne en externe redenen om een project te starten'];
+const H2=['Rol van een deliverable (vs. mijlpaal)','Projectuitvoering vs. projectmanagement','De fases van een project','Triple constraints (3 tot 6) en hoe de PM ermee omgaat'];
+const H3=['Wanneer is een project succesvol opgeleverd? (mandaat, scope creep)','Rollen in een project herkennen en beschrijven','Wat een projectmanager verwacht'];
+
+const P={
+'2026-12-06':{note:'Vandaag. Posts, push-ups en water starten morgen.',t:[
+ ['14:30–17:00','ux','Testen afnemen (deel 1)'],
+ ['tussendoor','ux','Drie mensen vinden voor de testen'],
+ ['19:30–20:00','stage','Logboek invullen'],
+ ['na 20:00','','Vrij']]},
+'2026-12-07':{note:'Volle avond. Loopt iets uit, dan schuift het naar woensdag.',t:[
+ ['19:00–20:15','ux','Testen afnemen (deel 2) + resultaten noteren'],
+ ['20:30–21:30','dv','AI-controle in Gemini op p15 en p16 + controlelijst in Excel invullen'],
+ ['21:45–22:45','wpl','2 problemen op de werkvloer kiezen + eerste uitwerking'],
+ ['22:45–23:00','','Speling']]},
+'2026-12-08':{t:[
+ ['overdag','les','Uitleg nieuwe UX-testen'],
+ ['19:00–21:00','ui','Feedback verbeteren: foundations v2 (kleuren, typo, semantic rollen, contrastcheck) + mobiel grid + overige feedbackpunten · daarna klaar voor de UI-opdracht'],
+ ['21:15–22:30','dv','Normbronnen nalezen met screenshots + dossierteksten herschrijven → dossier af'],
+ ['22:30–23:00','','Speling']]},
+'2026-12-09':{wed:'UI-feedback, werkplekleren of het Data vis-dossier nog niet af? Dan hier. Anders: vrij of iets buiten school.'},
+'2026-12-10':{t:[
+ ['in de les','les','UI-werk bespreken met de lector (deze of volgende week)'],
+ ['19:00–20:00','ux','Nieuwe testen voorbereiden: script, taken, testpersonen vastleggen voor zaterdag'],
+ ['20:15–22:15','ui','Pricing desktop high-fidelity: hero, plannen, vergelijkingstabel'],
+ ['22:15–23:00','','Speling']]},
+'2026-12-11':{t:[
+ ['19:00–19:45','stage','Logboek invullen + weekverslag'],
+ ['19:45–21:15','dv','Hoofdinzicht kiezen + moodboard (5–10 referenties, één zin per referentie)'],
+ ['21:30–22:15','ui','Dubbele SaaS-schermen opruimen (één set over) + peerreview-punten in 2.5'],
+ ['22:15–23:00','','Speling']]},
+'2026-12-12':{t:[
+ ['09:30–12:00','ux','Nieuwe testen afnemen + verwerken → alle PE3-testen klaar'],
+ ['13:00–15:30','ui','SaaS-flow desktop hi-fi: S1 (duidelijkere CTA, minder druk), S2, S3, S4, S4-E'],
+ ['15:45–17:15','dv','2–3 conceptrichtingen schetsen en er één kiezen'],
+ ['17:15–18:30','wpl','Werkplekleren afwerken + inleveren (deadline 13/12)'],
+ ['19:30–20:15','pm','H01 Opstarten studeren',H1]]},
+'2026-12-13':{note:'Zwaarste dag: hier ontstaat het deck.',t:[
+ ['09:30–11:00','dv','Storyboard: ruwe schets per slide (8–10), één zin boodschap per slide'],
+ ['11:15–13:00','dv','Stijlgids: kleuren, lettertypes, raster, eigen beelden (patronen, glazen, iconen)'],
+ ['14:00–16:00','dv','Deck v1 (deel 1): titelslide, systeemslide, hoofdinzicht'],
+ ['16:15–18:00','ui','SaaS desktop afmaken: S5, S6, S7, S8'],
+ ['avond','','Vrij / speling']]},
+'2026-12-14':{t:[
+ ['les / Teams','les','Data vis: feedback vragen aan de lector'],
+ ['19:00–20:30','ui','Pricing desktop afmaken: reviews, FAQ, CTA · echte teksten, geen lorem'],
+ ['20:45–22:15','dv','Deck v1 afmaken (ondersteunende slides) + advies- en verantwoordingsslide'],
+ ['22:15–23:00','','Speling']]},
+'2026-12-15':{t:[
+ ['19:00–20:30','ui','Contact desktop high-fidelity'],
+ ['20:45–22:15','dv','Checks: tekst ≥ 20 px, contrast ≥ 4,5:1, leesbaar in grijstinten, volledige anatomie, staven vanaf nul'],
+ ['22:15–23:00','','Speling']]},
+'2026-12-16':{wed:'Loopt UI-desktop of Data vis achter? Dan hier. Niets in te halen? PM H02 mag hier al, of gewoon vrij.'},
+'2026-12-17':{t:[
+ ['19:00–20:30','dv','Feedback van de lector verwerken'],
+ ['20:45–22:15','dv','Vormstudie afwerken: moodboard, storyboard, evolutie, verwerkte feedback'],
+ ['22:15–23:00','','Speling']]},
+'2026-12-18':{t:[
+ ['19:00–19:45','stage','Logboek invullen + weekverslag'],
+ ['19:45–20:45','dv','Eindreflectie (max. 1 A4)'],
+ ['21:00–22:15','pm','Groepswerk (deel 1)'],
+ ['22:15–23:00','','Speling']]},
+'2026-12-19':{t:[
+ ['09:30–11:00','ui','App shell mobiel: sidebar → menu of tabbar, topbar, stepper'],
+ ['11:15–12:30','ui','Pricing mobiel'],
+ ['13:30–14:45','ui','Contact mobiel'],
+ ['15:00–16:30','ui','SaaS mobiel: S1, S2, S4-E'],
+ ['16:45–18:15','ui','SaaS mobiel: S4, S5, S7, S8 + je naam bij alle frames'],
+ ['19:30–20:30','pm','H02 Faseren studeren',H2]]},
+'2026-12-20':{note:'Deadlinedag: Data vis, UI v3 en PM-groepswerk.',t:[
+ ['09:30–11:30','dv','Alles laatste keer nakijken, PDF\'s exporteren, ZIP maken en INLEVEREN'],
+ ['11:45–13:30','pm','Groepswerk afwerken + inleveren'],
+ ['14:30–17:00','ui','Afronden: kruisreview Kayd · UI kit opruimen (exportpagina weg, geen dubbele componenten) · rijen 2.5, bijdragentabel, AI-overzicht · hernoemen naar v3, PDF exporteren, link checken'],
+ ['17:15–18:30','pm','H03 Organiseren studeren + H01–H03 herhalen',H3],
+ ['avond','','Vrij · kerstvakantie']]}
+};
+
+const VAKL=[
+ ['Professionele foto schieten voor je portfolio',''],
+ ['Project management studeren','H04–H05 requirements en processen (BPMN en niveaus van deelprocessen hoef je niet te kennen), de nieuwe hoofdstukken die er nog bijkomen + H01–H03 herhalen. Voeg de nieuwe hoofdstukken hieronder toe.'],
+ ['Marketing brightnews.online verbeteren',''],
+ ['Data visualisation PE4',''],
+ ['UI design PE4',''],
+ ['UX design PE4','']
+];
+
+const EV=[
+ ['UX-testen PE3 + werkplekleren','2026-12-13T23:59',0],
+ ['Data vis + UI v3 + PM-groepswerk','2026-12-20T23:59',0],
+ ['Kerstvakantie','2026-12-21T00:00',1],
+ ['Kerstavond','2026-12-24T18:00',1],
+ ['Kerstmis','2026-12-25T00:00',1],
+ ['Oudejaarsavond','2026-12-31T20:00',1],
+ ['Nieuwjaar','2027-01-01T00:00',1]
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cb=k=>`<input type="checkbox" id="c-${k}" data-k="${k}"${st[k]?' checked':''}>`;
+const TAGN={ux:'UX',ui:'UI',dv:'Data vis',pm:'PM',wpl:'Werkplekleren',stage:'Stage',les:'In de les'};
+
+function habits(d){
+ if(d<HAB0)return '';
+ const k=ds(d);
+ let h=['ig','fb','li'].map((p,i)=>`<label class="pill">${cb(k+'|'+p)} ${['Instagram','Facebook','LinkedIn'][i]}</label>`).join('');
+ {
+  h+=`<label class="pill pu">${cb(k+'|pu')} ${push(d)} push-ups</label>`;
+  const wl=WL(d);
+  h+=`<div class="wlab">Water 2 L</div>`+wl.map((w,i)=>`<label class="pill">${cb(k+'|w'+i)} 0,5 L ${w}</label>`).join('');
+ }
+ return `<div class="hab">${h}</div>`;
+}
+
+function dayCard(d){
+ const k=ds(d),p=P[k]||{};
+ const title=`${DAY[d.getDay()]} <small>${d.getDate()} ${MON[d.getMonth()]}</small>`;
+ let body='';
+ if(p.wed){
+  body=`<div class="wedtxt">Leeg · inloopavond</div><p class="dnote">${esc(p.wed)}</p>`;
+ }else{
+  body=(p.note?`<p class="dnote">${esc(p.note)}</p>`:'')+'<ul class="tasks">'+p.t.map((t,i)=>{
+   if(!t[1])return `<li><div class="tm">${t[0]}</div><div class="spel">${esc(t[2])}</div></li>`;
+   const id=k+'|t'+i;
+   const sub=t[3]?'<ul class="sub">'+t[3].map((s,j)=>`<li><label>${cb(id+'s'+j)}<span>${esc(s)}</span></label></li>`).join('')+'</ul>':'';
+   return `<li class="${st[id]?'ok':''}"><div class="tm">${t[0]}</div><div><label class="tk">${cb(id)}<span><span class="tag t-${t[1]}">${TAGN[t[1]]}</span> ${esc(t[2])}</span></label>${sub}</div></li>`;
+  }).join('')+'</ul>';
+ }
+ return `<article class="day${p.wed?' wed':''}" id="d-${k}"><div class="dhd"><h3>${title}<span class="badge" hidden>Vandaag</span></h3><span class="cnt"></span></div><div class="bar"><i></i></div>${habits(d)}${body}</article>`;
+}
+
+const range=(a,b)=>{const r=[];for(let d=a;d<=b;d=add(d,1))r.push(d);return r};
+document.getElementById('days1').innerHTML=range(START,mk('2026-12-13')).map(dayCard).join('');
+document.getElementById('days2').innerHTML=range(mk('2026-12-14'),mk('2026-12-20')).map(dayCard).join('');
+document.getElementById('vdays').innerHTML=range(VAK,END).map(d=>{
+ const k=ds(d);
+ return `<article class="day" id="d-${k}"><div class="dhd"><h3>${DAY[d.getDay()]} <small>${d.getDate()} ${MON[d.getMonth()]}${k==='2026-12-25'?' · Kerstmis':k==='2026-12-24'?' · Kerstavond':k==='2026-12-31'?' · Oudejaar':k==='2027-01-01'?' · Nieuwjaar':''}</small><span class="badge" hidden>Vandaag</span></h3><span class="cnt"></span></div><div class="bar"><i></i></div>${habits(d)}</article>`;
+}).join('');
+if(!Array.isArray(st.extra))st.extra=[];
+function vlist(){
+ document.getElementById('vlist').innerHTML=VAKL.map((v,i)=>`<li class="${st['vak|'+i]?'ok':''}"><label>${cb('vak|'+i)}<span>${esc(v[0])}${v[1]?`<small>${esc(v[1])}</small>`:''}</span></label></li>`).join('')
+ +st.extra.map(x=>`<li class="${st['ext|'+x.id]?'ok':''}"><label>${cb('ext|'+x.id)}<span style="padding-right:30px">${esc(x.t)}</span></label><button class="del" type="button" data-del="${x.id}" aria-label="Verwijderen">×</button></li>`).join('');
+}
+vlist();
+document.getElementById('addf').addEventListener('submit',e=>{
+ e.preventDefault();const inp=document.getElementById('addi');const t=inp.value.trim();if(!t)return;
+ st.extra.push({id:Date.now().toString(36),t});save();vlist();inp.value='';
+});
+document.getElementById('vlist').addEventListener('click',e=>{
+ const b=e.target.closest('[data-del]');if(!b)return;
+ st.extra=st.extra.filter(x=>x.id!==b.dataset.del);delete st['ext|'+b.dataset.del];save();vlist();
+});
+
+function upDay(el){
+ const all=el.querySelectorAll('input[data-k]'),n=all.length;
+ let c=0;all.forEach(i=>{if(i.checked)c++});
+ el.querySelector('.cnt').textContent=c+' / '+n;
+ el.querySelector('.bar i').style.width=(n?c/n*100:0)+'%';
+ el.classList.toggle('done',n>0&&c===n);
+}
+
+const ALL=range(START,END);
+function upGrid(){
+ const tk=ds(new Date());
+ let h='<div></div>'+ALL.map(d=>`<div class="dh${d.getDay()===0?' sun':''}" title="${d.getDate()} ${MON[d.getMonth()]}">${d.getDate()}</div>`).join('');
+ const rows=[['Posts',d=>['ig','fb','li'].map(p=>ds(d)+'|'+p),d=>d>=HAB0],['Push-ups',d=>[ds(d)+'|pu'],d=>d>=HAB0],['Water',d=>[0,1,2,3].map(i=>ds(d)+'|w'+i),d=>d>=HAB0]];
+ let pu=0,w=0,po=0,pt=0;
+ rows.forEach(r=>{
+  h+=`<div class="rl">${r[0]}</div>`;
+  ALL.forEach(d=>{
+   const k=ds(d),td=k===tk?' td':'';
+   if(!r[2](d)){h+=`<div class="c na${td}"></div>`;return}
+   const ks=r[1](d);let c=0;ks.forEach(x=>{if(st[x])c++});
+   const f=Math.round(c/ks.length*100);
+   h+=`<div class="c${td}" title="${d.getDate()} ${MON[d.getMonth()]}: ${c}/${ks.length}" style="background:${f?`color-mix(in srgb,var(--pine) ${25+f*.75}%,var(--cell))`:''}"></div>`;
+  });
+ });
+ ALL.forEach(d=>{if(d<HAB0)return;const k=ds(d);if(st[k+'|pu'])pu+=push(d);for(let i=0;i<4;i++)if(st[k+'|w'+i])w+=.5;['ig','fb','li'].forEach(p=>{pt++;if(st[k+'|'+p])po++})});
+ document.getElementById('hgrid').innerHTML=h;
+ document.getElementById('tot').innerHTML=`<div><b>${pu}</b>push-ups gedaan</div><div><b>${String(w).replace('.',',')} L</b>water gedronken</div><div><b>${po} / ${pt}</b>posts geplaatst</div>`;
+}
+
+document.addEventListener('change',e=>{
+ const i=e.target;if(!i.matches||!i.matches('input[data-k]'))return;
+ if(i.checked)st[i.dataset.k]=1;else delete st[i.dataset.k];
+ save();
+ const li=i.closest('li');if(li&&li.querySelector('input')===i)li.classList.toggle('ok',i.checked);
+ const day=i.closest('.day');if(day)upDay(day);
+ upGrid();
+});
+document.querySelectorAll('.day').forEach(upDay);
+upGrid();
+
+function markToday(){
+ const k=ds(new Date());
+ document.querySelectorAll('.day.today').forEach(e=>{e.classList.remove('today');e.querySelector('.badge').hidden=true});
+ const el=document.getElementById('d-'+k);
+ if(el){el.classList.add('today');el.querySelector('.badge').hidden=false}
+ return el;
+}
+markToday();
+document.getElementById('goToday').addEventListener('click',()=>{const el=markToday();(el||document.getElementById('w1')).scrollIntoView({behavior:'smooth',block:'start'})});
+document.getElementById('goVak').addEventListener('click',()=>document.getElementById('vak').scrollIntoView({behavior:'smooth',block:'start'}));
+
+const evT=EV.map(e=>[e[0],new Date(e[1]),e[2]]);
+const dayDiff=t=>{const n=new Date();return Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)};
+function tick(){
+ const now=new Date();
+ const nx=evT.find(e=>e[1]>now);
+ const clock=document.getElementById('clock');
+ if(nx){
+  let s=Math.floor((nx[1]-now)/1000);
+  const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
+  document.getElementById('nextWhat').textContent=nx[0]+' · '+nx[1].getDate()+' '+MON[nx[1].getMonth()];
+  clock.innerHTML=[[d,'dagen'],[h,'uur'],[m,'min'],[s,'sec']].map(x=>`<div><b>${pad(x[0])}</b><span>${x[1]}</span></div>`).join('');
+ }else{
+  document.getElementById('nextWhat').textContent='Gelukkig nieuwjaar!';clock.innerHTML='';
+ }
+}
+function chips(){
+ const now=new Date();
+ document.getElementById('chips').innerHTML=evT.map(e=>{
+  const past=e[1]<=now,dd=dayDiff(e[1]);
+  const big=past?'voorbij':dd===0?'vandaag':dd===1?'morgen':'nog '+dd+' d';
+  return `<div class="chip${e[2]?' fe':''}${past?' past':''}"><b>${big}</b><span>${esc(e[0])}</span><span>${DN[e[1].getDay()]} ${e[1].getDate()} ${MON[e[1].getMonth()]}</span></div>`;
+ }).join('');
+}
+tick();chips();
+const timer=setInterval(()=>{tick();if(new Date().getSeconds()===0){chips();markToday();upGrid()}},1000);
+}
+</script>
+</body>
+</html>
