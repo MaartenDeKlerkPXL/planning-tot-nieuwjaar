@@ -59,7 +59,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
   <div class="top">
    <div>
     <h1>Planning tot nieuwjaar</h1>
-    <p class="lede">Zondag 6 december t/m 1 januari. Twee weken school en deadlines, daarna kerstvakantie. Woensdag blijft leeg en elke weekdag is 22:15–23:00 speling.</p>
+    <p class="lede">Zondag 6 december t/m 1 januari. Twee weken school en deadlines, daarna kerstvakantie. Vrijdag is inloopavond en elke weekdag is 22:15–23:00 speling.</p>
     <div class="tools">
      <button class="btn" id="goToday">Naar vandaag</button>
      <button class="btn ghost" id="goVak">Kerstvakantie</button>
@@ -118,11 +118,11 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
   <div class="box">
    <h3>Als iets uitloopt</h3>
    <ol>
-    <li>Eerst de woensdagavond gebruiken, daarna 22:15–23:00.</li>
+    <li>Eerst de vrijdagavond gebruiken, daarna 22:15–23:00.</li>
     <li>Volgorde bij krapte: werkplekleren (13/12) → Data vis, UI PE3, UX PE3 en PM-groepswerk (20/12) → PM-studie.</li>
     <li>Afgevinkte taken verdwijnen meteen. Wil je ze terugzien, gebruik dan de knop hieronder.</li>
-    <li>Niet af? Sleep de taak naar een andere dag, bv. de eerstvolgende woensdag (ook naar de vakantie). Op je telefoon gebruik je ‘Verplaats naar…’ onder de taak. Terugzetten kan met dezelfde knop of door terug te slepen.</li>
-    <li>Eerlijk: de weekenden van 12–13 en 19–20 zijn vol. Daar zit de speling vooral in de woensdagen en de avonden.</li>
+    <li>Niet af? Sleep de taak naar een andere dag, bv. de eerstvolgende vrijdag (ook naar de vakantie). Op je telefoon gebruik je ‘Verplaats naar…’ onder de taak. Terugzetten kan met dezelfde knop of door terug te slepen.</li>
+    <li>Eerlijk: de weekenden van 12–13 en 19–20 zijn vol. Daar zit de speling vooral in de vrijdagen en de avonden.</li>
    </ol>
    <div class="btns"><button class="btn small" id="toggleDone" type="button"></button><button class="btn small" id="resetMv" type="button" hidden></button></div>
    <div class="legend"><span class="tag t-ux">UX</span><span class="tag t-ui">UI</span><span class="tag t-dv">Data vis</span><span class="tag t-pm">PM</span><span class="tag t-wpl">Werkplekleren</span><span class="tag t-stage">Stage</span><span class="tag t-les">In de les</span></div>
@@ -134,7 +134,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
     <ul>
      <li>Al gedaan en weggehaald: UX-testen (deel 1 en 2), drie testpersonen, AI-controle + controlelijst, bronnen en screenshots, UI-feedback verwerken.</li>
      <li>Omdat de UI-feedback klaar is, schuift UI één plek naar voren: Pricing desktop start di 8 en is af op do 10, Contact desktop ma 14, app shell mobiel di 15. Za 19 heeft nu een vrije ochtend.</li>
-     <li>Woensdagtaken uit je ruwe plannen staan elders: hoofdinzicht + moodboard → vr 11, Data vis feedback verwerken → do 17, SaaS mobiel → za 19.</li>
+     <li>Vrijdag is de inloopavond, niet woensdag. Wat op donderdag stond, staat nu op woensdag, en de vrijdagtaken staan op donderdag. Alleen je stagelogboek blijft op vrijdag, omdat dat elke vrijdag moet.</li>
      <li>Data vis-taken die al half klaar zijn, staan op hun eigen plek, met erbij wat er al staat.</li>
      <li>Data vis, UI PE3 en UX PE3 lever je in op zo 20.</li>
      <li>PM-groepswerk (±3 u) in de laatste week, vr 18 + zo 20.</li>
@@ -281,17 +281,17 @@ const P={
  ['19:00–20:30','dv','Dossierteksten herschrijven in eigen woorden → dossier af (bronnen en screenshots staan al op p14 en p19)'],
  ['20:45–22:15','ui','Pricing desktop high-fidelity: hero, plannen, vergelijkingstabel'],
  ['22:15–23:00','','Speling']]},
-'2026-12-09':{wed:'Werkplekleren of het Data vis-dossier nog niet af? Dan hier. Anders: vrij of iets buiten school.'},
-'2026-12-10':{t:[
+'2026-12-09':{t:[
  ['in de les','les','UI-werk bespreken met de lector (deze of volgende week)'],
  ['19:00–20:00','ux','Nieuwe testen voorbereiden: script, taken, testpersonen vastleggen voor zaterdag'],
  ['20:15–22:15','ui','Pricing desktop afmaken: reviews, FAQ, CTA · echte teksten, geen lorem'],
  ['22:15–23:00','','Speling']]},
-'2026-12-11':{t:[
- ['19:00–19:45','stage','Logboek invullen + weekverslag'],
- ['19:45–21:15','dv','Hoofdinzicht kiezen (3 kandidaten staan al op p03) + moodboard afmaken: screenshots en foto’s erbij (8 referenties staan al op p04–05)'],
- ['21:30–22:15','ui','Dubbele SaaS-schermen opruimen (één set over) + peerreview-punten in 2.5'],
- ['22:15–23:00','','Speling']]},
+'2026-12-10':{t:[
+ ['19:00–20:30','dv','Hoofdinzicht kiezen (3 kandidaten staan al op p03) + moodboard afmaken: screenshots en foto’s erbij (8 referenties staan al op p04–05)'],
+ ['20:45–21:30','ui','Dubbele SaaS-schermen opruimen (één set over) + peerreview-punten in 2.5'],
+ ['21:30–23:00','','Speling']]},
+'2026-12-11':{wed:'Werkplekleren, het Data vis-dossier of iets van deze week nog niet af? Dan hier. Anders: vrij of iets buiten school.',t:[
+ ['19:00–19:45','stage','Logboek invullen + weekverslag']]},
 '2026-12-12':{t:[
  ['09:30–12:00','ux','Nieuwe testen afnemen + verwerken → alle PE3-testen klaar'],
  ['13:00–15:30','ui','SaaS-flow desktop hi-fi: S1 (duidelijkere CTA, minder druk), S2, S3, S4, S4-E'],
@@ -313,16 +313,16 @@ const P={
  ['19:00–20:30','ui','App shell mobiel: sidebar → menu of tabbar, topbar, stepper'],
  ['20:45–22:15','dv','Checks: tekst ≥ 20 px, contrast ≥ 4,5:1, leesbaar in grijstinten, volledige anatomie, staven vanaf nul'],
  ['22:15–23:00','','Speling']]},
-'2026-12-16':{wed:'Loopt UI of Data vis achter? Dan hier. Niets in te halen? PM H02 mag hier al, of gewoon vrij.'},
-'2026-12-17':{t:[
+'2026-12-16':{t:[
  ['19:00–20:30','dv','Feedback van de lector verwerken'],
  ['20:45–22:15','dv','Vormstudie afwerken: moodboard, storyboard, evolutie, verwerkte feedback'],
  ['22:15–23:00','','Speling']]},
-'2026-12-18':{t:[
- ['19:00–19:45','stage','Logboek invullen + weekverslag'],
- ['19:45–20:45','dv','Eindreflectie (max. 1 A4)'],
- ['21:00–22:15','pm','Groepswerk (deel 1)'],
- ['22:15–23:00','','Speling']]},
+'2026-12-17':{t:[
+ ['19:00–20:00','dv','Eindreflectie (max. 1 A4)'],
+ ['20:15–21:30','pm','Groepswerk (deel 1)'],
+ ['21:30–23:00','','Speling']]},
+'2026-12-18':{wed:'Loopt UI of Data vis achter? Dan hier. Niets in te halen? PM H02 mag hier al, of gewoon vrij.',t:[
+ ['19:00–19:45','stage','Logboek invullen + weekverslag']]},
 '2026-12-19':{note:'Ochtend vrij als speling.',t:[
  ['11:00–12:15','ui','Pricing mobiel'],
  ['13:15–14:30','ui','Contact mobiel'],
@@ -398,7 +398,7 @@ function dayCard(d){
  const title=`${DAY[d.getDay()]} <small>${d.getDate()} ${MON[d.getMonth()]}${FEEST[k]||''}</small>`;
  const here=TASKS.filter(x=>x.orig===k&&(!x.t[1]||where(x)===k));
  const inn=TASKS.filter(x=>x.orig!==k&&where(x)===k);
- let body=p.wed?`<div class="wedtxt">Leeg · inloopavond</div><p class="dnote">${esc(p.wed)}</p>`:(p.note?`<p class="dnote">${esc(p.note)}</p>`:'');
+ let body=p.wed?`<div class="wedtxt">Inloopavond</div><p class="dnote">${esc(p.wed)}</p>`:(p.note?`<p class="dnote">${esc(p.note)}</p>`:'');
  body+=`<ul class="tasks">${here.map(x=>taskLi(x,k)).join('')}${inn.map(x=>taskLi(x,k)).join('')}</ul>`;
  return `<article class="day${p.wed?' wed':''}" id="d-${k}" data-day="${k}"><div class="dhd"><h3>${title}<span class="badge" hidden>Vandaag</span></h3><span class="cnt"></span></div><div class="bar"><i></i></div>${habits(d)}${body}</article>`;
 }
