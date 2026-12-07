@@ -59,7 +59,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
   <div class="top">
    <div>
     <h1>Planning tot nieuwjaar</h1>
-    <p class="lede">Zondag 6 december t/m 1 januari. Twee weken school en deadlines, daarna kerstvakantie. Vrijdag is inloopavond en elke weekdag is 22:15–23:00 speling.</p>
+    <p class="lede">Zondag 6 december t/m 1 januari. Twee weken school en deadlines, daarna kerstvakantie. Vrijdag is inloopavond en elke weekdag is 22:00–23:00 speling.</p>
     <div class="tools">
      <button class="btn" id="goToday">Naar vandaag</button>
      <button class="btn ghost" id="goVak">Kerstvakantie</button>
@@ -118,7 +118,8 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
   <div class="box">
    <h3>Als iets uitloopt</h3>
    <ol>
-    <li>Eerst de vrijdagavond gebruiken, daarna 22:15–23:00.</li>
+    <li>Eerst de vrijdagavond gebruiken, daarna 22:00–23:00.</li>
+    <li>Dinsdag en donderdag zijn Data vis-avonden: dan heeft je teammate training, dus daar staat geen UI, UX of PM-groepswerk.</li>
     <li>Volgorde bij krapte: werkplekleren (13/12) → Data vis, UI PE3, UX PE3 en PM-groepswerk (20/12) → PM-studie.</li>
     <li>Afgevinkte taken verdwijnen meteen. Wil je ze terugzien, gebruik dan de knop hieronder.</li>
     <li>Niet af? Sleep de taak naar een andere dag, bv. de eerstvolgende vrijdag (ook naar de vakantie). Op je telefoon gebruik je ‘Verplaats naar…’ onder de taak. Terugzetten kan met dezelfde knop of door terug te slepen.</li>
@@ -132,12 +133,11 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
    <details>
     <summary>Ten opzichte van je ruwe UI- en Data vis-planning</summary>
     <ul>
-     <li>Al gedaan en weggehaald: UX-testen (deel 1 en 2), drie testpersonen, AI-controle + controlelijst, bronnen en screenshots, UI-feedback verwerken.</li>
-     <li>Omdat de UI-feedback klaar is, schuift UI één plek naar voren: Pricing desktop start di 8 en is af op do 10, Contact desktop ma 14, app shell mobiel di 15. Za 19 heeft nu een vrije ochtend.</li>
-     <li>Vrijdag is de inloopavond, niet woensdag. Wat op donderdag stond, staat nu op woensdag, en de vrijdagtaken staan op donderdag. Alleen je stagelogboek blijft op vrijdag, omdat dat elke vrijdag moet.</li>
-     <li>Data vis-taken die al half klaar zijn, staan op hun eigen plek, met erbij wat er al staat.</li>
-     <li>Data vis, UI PE3 en UX PE3 lever je in op zo 20.</li>
-     <li>PM-groepswerk (±3 u) in de laatste week, vr 18 + zo 20.</li>
+     <li>Al gedaan en weggehaald: UX-testen (deel 1 en 2), drie testpersonen, AI-controle + controlelijst, bronnen, screenshots en dossierteksten (dossier af), UI-feedback, logboek en werkplekleren deel 1.</li>
+     <li>Op weekdagen werk je tot 22:00, en 22:00–23:00 is speling. Vrijdag is inloopavond, met alleen je stagelogboek.</li>
+     <li>Di en do zijn Data vis-avonden. UI, UX en PM-groepswerk staan op ma, wo en in het weekend.</li>
+     <li>PM-groepswerk (±4 u) in twee momenten na 14/12: ma 14 en wo 16, elk 19:00–21:00, met een laatste check op zo 20.</li>
+     <li>Data vis, UI PE3, UX PE3 en PM-groepswerk lever je in op zo 20.</li>
     </ul>
    </details>
   </div>
@@ -263,79 +263,73 @@ const H1=['Wat is een project, programma en product?','Projectmatig werken vs. o
 const H2=['Rol van een deliverable (vs. mijlpaal)','Projectuitvoering vs. projectmanagement','De fases van een project','Triple constraints (3 tot 6) en hoe de PM ermee omgaat'];
 const H3=['Wanneer is een project succesvol opgeleverd? (mandaat, scope creep)','Rollen in een project herkennen en beschrijven','Wat een projectmanager verwacht'];
 
+const S=['22:00–23:00','','Speling'];
 const P={
 '2026-12-06':{note:'Klaar: UX-testen deel 1 en drie testpersonen gevonden.',t:[
- null,
- null,
- null,
  ['avond','','Vrij']]},
-'2026-12-07':{note:'Al gedaan: UX-testen deel 2, AI-controle in Gemini + controlelijst.',t:[
- null,
- null,
- ['19:00–19:30','stage','Logboek invullen',null,'2026-12-06|t2'],
- ['19:30–21:00','wpl','2 problemen op de werkvloer kiezen + eerste uitwerking'],
- ['21:00–23:00','','Speling / vrij']]},
-'2026-12-08':{note:'UI-feedback is al verwerkt, je kunt aan de UI-opdracht beginnen.',t:[
- ['overdag','les','Uitleg nieuwe UX-testen'],
- null,
- ['19:00–20:30','dv','Dossierteksten herschrijven in eigen woorden → dossier af (bronnen en screenshots staan al op p14 en p19)'],
- ['20:45–22:15','ui','Pricing desktop high-fidelity: hero, plannen, vergelijkingstabel'],
- ['22:15–23:00','','Speling']]},
+'2026-12-07':{note:'Klaar: UX-testen deel 2, AI-controle + controlelijst, logboek, werkplekleren deel 1.',t:[
+ ['22:00–23:00','dv','Moodboard afmaken: screenshots en foto’s erbij (8 referenties staan al op p04–05)']]},
+'2026-12-08':{note:'Data vis-avond (je teammate heeft training). Dossier is af.',t:[
+ ['in de les','les','Uitleg nieuwe UX-testen'],
+ ['in de les','les','UI-werk bespreken met de lector'],
+ ['19:00–19:45','dv','Hoofdinzicht kiezen (3 kandidaten staan al op p03)'],
+ ['19:45–22:00','dv','Conceptrichtingen: de 3 richtingen staan al (p07), nu schetsen en er één kiezen'],
+ S]},
 '2026-12-09':{t:[
- ['in de les','les','UI-werk bespreken met de lector (deze of volgende week)'],
  ['19:00–20:00','ux','Nieuwe testen voorbereiden: script, taken, testpersonen vastleggen voor zaterdag'],
- ['20:15–22:15','ui','Pricing desktop afmaken: reviews, FAQ, CTA · echte teksten, geen lorem'],
- ['22:15–23:00','','Speling']]},
-'2026-12-10':{t:[
- ['19:00–20:30','dv','Hoofdinzicht kiezen (3 kandidaten staan al op p03) + moodboard afmaken: screenshots en foto’s erbij (8 referenties staan al op p04–05)'],
- ['20:45–21:30','ui','Dubbele SaaS-schermen opruimen (één set over) + peerreview-punten in 2.5'],
- ['21:30–23:00','','Speling']]},
-'2026-12-11':{wed:'Werkplekleren, het Data vis-dossier of iets van deze week nog niet af? Dan hier. Anders: vrij of iets buiten school.',t:[
+ ['20:00–22:00','ui','Pricing desktop high-fidelity: hero, plannen, vergelijkingstabel'],
+ S]},
+'2026-12-10':{note:'Data vis-avond.',t:[
+ ['19:00–20:30','dv','Storyboard: kop, boodschap en visualidee staan al (p11–15), nu de schetsen per slide'],
+ ['20:30–22:00','dv','Stijlgids afmaken: eerste versie staat (p08). Branding vastleggen (kies een covervariant), kleuren, lettertypes, raster, eigen beelden'],
+ S]},
+'2026-12-11':{wed:'Iets van deze week nog niet af? Dan hier. Anders: vrij of iets buiten school.',t:[
  ['19:00–19:45','stage','Logboek invullen + weekverslag']]},
 '2026-12-12':{t:[
  ['09:30–12:00','ux','Nieuwe testen afnemen + verwerken → alle PE3-testen klaar'],
- ['13:00–15:30','ui','SaaS-flow desktop hi-fi: S1 (duidelijkere CTA, minder druk), S2, S3, S4, S4-E'],
- ['15:45–17:15','dv','Conceptrichtingen: de 3 richtingen staan al (p07), nu schetsen en er één kiezen'],
- ['17:15–18:30','wpl','Werkplekleren afwerken + inleveren (deadline 13/12)'],
- ['19:30–20:15','pm','H01 Opstarten studeren',H1]]},
+ ['13:00–15:00','ui','Pricing desktop afmaken: reviews, FAQ, CTA · echte teksten, geen lorem'],
+ ['15:15–16:00','ui','Dubbele SaaS-schermen opruimen (één set over) + peerreview-punten in 2.5'],
+ ['16:00–18:00','ui','SaaS-flow desktop hi-fi: S1 (duidelijkere CTA, minder druk), S2, S3, S4, S4-E'],
+ ['19:30–20:30','wpl','Werkplekleren afwerken + inleveren (deadline 13/12)']]},
 '2026-12-13':{note:'Zwaarste dag: hier ontstaat het deck.',t:[
- ['09:30–11:00','dv','Storyboard: kop, boodschap en visualidee staan al (p11–15), nu de schetsen per slide'],
- ['11:15–13:00','dv','Stijlgids afmaken: eerste versie staat (p08). Branding vastleggen (kies een covervariant), kleuren, lettertypes, raster, eigen beelden'],
- ['14:00–16:00','dv','Deck v1 (deel 1): titelslide, systeemslide, hoofdinzicht'],
- ['16:15–18:00','ui','SaaS desktop afmaken: S5, S6, S7, S8'],
- ['avond','','Vrij / speling']]},
+ ['09:30–11:30','dv','Deck v1 (deel 1): titelslide, systeemslide, hoofdinzicht'],
+ ['11:45–13:00','dv','Deck v1 (deel 2): ondersteunende slides'],
+ ['14:00–16:00','ui','SaaS desktop afmaken: S5, S6, S7, S8'],
+ ['16:15–17:45','ui','Contact desktop high-fidelity'],
+ ['19:30–20:15','pm','H01 Opstarten studeren',H1]]},
 '2026-12-14':{t:[
  ['les / Teams','les','Data vis: feedback vragen aan de lector'],
- ['19:00–20:30','ui','Contact desktop high-fidelity'],
- ['20:45–22:15','dv','Deck v1 afmaken (ondersteunende slides) + advies- en verantwoordingsslide'],
- ['22:15–23:00','','Speling']]},
-'2026-12-15':{t:[
- ['19:00–20:30','ui','App shell mobiel: sidebar → menu of tabbar, topbar, stepper'],
- ['20:45–22:15','dv','Checks: tekst ≥ 20 px, contrast ≥ 4,5:1, leesbaar in grijstinten, volledige anatomie, staven vanaf nul'],
- ['22:15–23:00','','Speling']]},
+ ['19:00–21:00','pm','Groepswerk (moment 1)'],
+ ['21:00–22:00','ui','App shell mobiel: sidebar → menu of tabbar, topbar, stepper'],
+ S]},
+'2026-12-15':{note:'Data vis-avond.',t:[
+ ['19:00–20:15','dv','Advies- en verantwoordingsslide'],
+ ['20:15–22:00','dv','Checks: tekst ≥ 20 px, contrast ≥ 4,5:1, leesbaar in grijstinten, volledige anatomie, staven vanaf nul'],
+ S]},
 '2026-12-16':{t:[
+ ['19:00–21:00','pm','Groepswerk (moment 2)'],
+ ['21:00–22:00','ui','Pricing mobiel'],
+ S]},
+'2026-12-17':{note:'Data vis-avond.',t:[
  ['19:00–20:30','dv','Feedback van de lector verwerken'],
- ['20:45–22:15','dv','Vormstudie afwerken: moodboard, storyboard, evolutie, verwerkte feedback'],
- ['22:15–23:00','','Speling']]},
-'2026-12-17':{t:[
- ['19:00–20:00','dv','Eindreflectie (max. 1 A4)'],
- ['20:15–21:30','pm','Groepswerk (deel 1)'],
- ['21:30–23:00','','Speling']]},
-'2026-12-18':{wed:'Loopt UI of Data vis achter? Dan hier. Niets in te halen? PM H02 mag hier al, of gewoon vrij.',t:[
+ ['20:30–22:00','dv','Vormstudie afwerken: moodboard, storyboard, evolutie, verwerkte feedback'],
+ S]},
+'2026-12-18':{wed:'Loopt iets achter? Dan hier. Niets in te halen? PM H02 mag hier al, of gewoon vrij.',t:[
  ['19:00–19:45','stage','Logboek invullen + weekverslag']]},
-'2026-12-19':{note:'Ochtend vrij als speling.',t:[
- ['11:00–12:15','ui','Pricing mobiel'],
- ['13:15–14:30','ui','Contact mobiel'],
- ['14:45–16:15','ui','SaaS mobiel: S1, S2, S4-E'],
- ['16:30–18:00','ui','SaaS mobiel: S4, S5, S7, S8 + je naam bij alle frames'],
- ['19:30–20:30','pm','H02 Faseren studeren',H2]]},
+'2026-12-19':{t:[
+ ['09:30–10:30','dv','Eindreflectie (max. 1 A4)'],
+ ['10:45–12:00','ui','Contact mobiel'],
+ ['13:00–14:30','ui','SaaS mobiel: S1, S2, S4-E'],
+ ['14:45–16:15','ui','SaaS mobiel: S4, S5, S7, S8 + je naam bij alle frames'],
+ ['16:30–17:30','pm','H02 Faseren studeren',H2],
+ ['avond','','Vrij']]},
 '2026-12-20':{note:'Deadlinedag: Data vis, UI PE3, UX PE3 en PM-groepswerk.',t:[
  ['09:30–11:30','dv','Alles laatste keer nakijken, PDF\'s exporteren, ZIP maken en INLEVEREN'],
- ['11:45–13:30','pm','Groepswerk afwerken + inleveren'],
- ['14:30–17:00','ui','Afronden: kruisreview Kayd · UI kit opruimen (exportpagina weg, geen dubbele componenten) · rijen 2.5, bijdragentabel, AI-overzicht · PE3-versie: hernoemen, PDF exporteren, link checken'],
- ['17:15–18:30','pm','H03 Organiseren studeren + H01–H03 herhalen',H3],
- ['19:00–19:45','ux','UX PE3 laatste check + inleveren (mag ook eerder, zodra alles verwerkt is)'],
- ['na 19:45','','Vrij · kerstvakantie']]}
+ ['11:45–12:30','ux','UX PE3 laatste check + inleveren (mag ook eerder)'],
+ ['13:30–16:00','ui','Afronden: kruisreview Kayd · UI kit opruimen (exportpagina weg, geen dubbele componenten) · rijen 2.5, bijdragentabel, AI-overzicht · PE3-versie: hernoemen, PDF exporteren, link checken'],
+ ['16:15–16:45','pm','Groepswerk laatste check + inleveren'],
+ ['17:00–18:15','pm','H03 Organiseren studeren + H01–H03 herhalen',H3],
+ ['avond','','Vrij · kerstvakantie']]}
 };
 
 const VAKL=[
@@ -377,7 +371,7 @@ if(!st.mv||typeof st.mv!=='object')st.mv={};
 const range=(a,b)=>{const r=[];for(let d=a;d<=b;d=add(d,1))r.push(d);return r};
 const short=k=>{const d=mk(k);return DN[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]};
 const TASKS=[];
-Object.keys(P).forEach(k=>{(P[k].t||[]).forEach((t,i)=>{if(t)TASKS.push({key:t[4]||k+'|t'+i,orig:k,i,t})})});
+Object.keys(P).forEach(k=>{(P[k].t||[]).forEach((t,i)=>{if(t)TASKS.push({key:t[4]||'v2|'+k+'|t'+i,orig:k,i,t})})});
 Object.keys(st.mv).forEach(key=>{const x=TASKS.find(t=>t.key===key);if(!x||st.mv[key]===x.orig)delete st.mv[key]});
 save();
 const where=x=>st.mv[x.key]||x.orig;
