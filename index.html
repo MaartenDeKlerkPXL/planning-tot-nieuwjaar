@@ -120,9 +120,10 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
    <ol>
     <li>Eerst de woensdagavond gebruiken, daarna 22:15–23:00.</li>
     <li>Volgorde bij krapte: werkplekleren (13/12) → Data vis, UI PE3, UX PE3 en PM-groepswerk (20/12) → PM-studie.</li>
-    <li>Niet af? Laat het vinkje leeg en zet het op de eerstvolgende woensdag.</li>
+    <li>Niet af? Sleep de taak naar een andere dag, bv. de eerstvolgende woensdag (ook naar de vakantie). Op je telefoon gebruik je ‘Verplaats naar…’ onder de taak. Terugzetten kan met dezelfde knop of door terug te slepen.</li>
     <li>Eerlijk: de weekenden van 12–13 en 19–20 zijn vol. Daar zit de speling vooral in de woensdagen en de avonden.</li>
    </ol>
+   <button class="btn small" id="resetMv" type="button" hidden></button>
    <div class="legend"><span class="tag t-ux">UX</span><span class="tag t-ui">UI</span><span class="tag t-dv">Data vis</span><span class="tag t-pm">PM</span><span class="tag t-wpl">Werkplekleren</span><span class="tag t-stage">Stage</span><span class="tag t-les">In de les</span></div>
   </div>
   <div class="box">
@@ -173,6 +174,18 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
 .sub input{width:18px;height:18px;margin-top:2px}
 .spel{color:var(--mute);font-style:italic}
 .tasks li.ok .tk span{text-decoration:line-through;color:var(--mute)}
+.tasks>li[draggable]{cursor:grab}
+.tasks>li.dragging{opacity:.4}
+.tasks>li.moved .tm{color:var(--red)}
+.tasks>li.flash{animation:fl 1.2s}
+@keyframes fl{from{background:color-mix(in srgb,var(--gold) 35%,transparent)}to{background:transparent}}
+.was{display:block;font-size:13px;color:var(--mute)}
+.mv{display:block;margin:6px 0 0 30px;font:inherit;font-size:13px;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:8px;padding:4px 6px;min-height:32px;max-width:calc(100% - 30px);cursor:pointer}
+.day.over{outline:3px dashed var(--pine);outline-offset:2px}
+.dragon .tasks{min-height:44px}
+.dragon .tasks:empty::after{content:'Sleep hier naartoe';display:block;padding:10px;text-align:center;color:var(--mute);font-size:14px;border:1px dashed var(--line);border-radius:10px}
+@media (hover:hover) and (pointer:fine){.mv{display:none}}
+.btn.small{min-height:40px;font-size:14px;margin:12px 0 0;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
 .day.wed{background:repeating-linear-gradient(135deg,var(--soft) 0 10px,var(--card) 10px 20px);border-style:dashed}
 .wedtxt{font-size:20px;font-weight:700;margin:4px 0 4px}
 .dnote{font-size:14px;color:var(--mute);margin:0 0 8px}
@@ -356,30 +369,80 @@ function habits(d){
  return `<div class="hab">${h}</div>`;
 }
 
-function dayCard(d){
- const k=ds(d),p=P[k]||{};
- const title=`${DAY[d.getDay()]} <small>${d.getDate()} ${MON[d.getMonth()]}</small>`;
- let body='';
- if(p.wed){
-  body=`<div class="wedtxt">Leeg · inloopavond</div><p class="dnote">${esc(p.wed)}</p>`;
- }else{
-  body=(p.note?`<p class="dnote">${esc(p.note)}</p>`:'')+'<ul class="tasks">'+p.t.map((t,i)=>{
-   if(!t[1])return `<li><div class="tm">${t[0]}</div><div class="spel">${esc(t[2])}</div></li>`;
-   const id=k+'|t'+i;
-   const sub=t[3]?'<ul class="sub">'+t[3].map((s,j)=>`<li><label>${cb(id+'s'+j)}<span>${esc(s)}</span></label></li>`).join('')+'</ul>':'';
-   return `<li class="${st[id]?'ok':''}"><div class="tm">${t[0]}</div><div><label class="tk">${cb(id)}<span><span class="tag t-${t[1]}">${TAGN[t[1]]}</span> ${esc(t[2])}</span></label>${sub}</div></li>`;
-  }).join('')+'</ul>';
- }
- return `<article class="day${p.wed?' wed':''}" id="d-${k}"><div class="dhd"><h3>${title}<span class="badge" hidden>Vandaag</span></h3><span class="cnt"></span></div><div class="bar"><i></i></div>${habits(d)}${body}</article>`;
+if(!st.mv||typeof st.mv!=='object')st.mv={};
+const range=(a,b)=>{const r=[];for(let d=a;d<=b;d=add(d,1))r.push(d);return r};
+const short=k=>{const d=mk(k);return DN[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]};
+const TASKS=[];
+Object.keys(P).forEach(k=>{(P[k].t||[]).forEach((t,i)=>{TASKS.push({key:k+'|t'+i,orig:k,i,t})})});
+const where=x=>st.mv[x.key]||x.orig;
+const ALLD=range(START,END).map(ds);
+const FEEST={'2026-12-24':' · Kerstavond','2026-12-25':' · Kerstmis','2026-12-31':' · Oudejaar','2027-01-01':' · Nieuwjaar'};
+
+function taskLi(x,k){
+ const t=x.t;
+ if(!t[1])return `<li><div class="tm">${t[0]}</div><div class="spel">${esc(t[2])}</div></li>`;
+ const id=x.key,moved=x.orig!==k;
+ const sub=t[3]?'<ul class="sub">'+t[3].map((s,j)=>`<li><label>${cb(id+'s'+j)}<span>${esc(s)}</span></label></li>`).join('')+'</ul>':'';
+ const opts='<option value="">Verplaats naar…</option>'+ALLD.filter(d=>d!==k).map(d=>`<option value="${d}">${short(d)}${d===x.orig?' (origineel)':''}</option>`).join('');
+ return `<li class="${st[id]?'ok':''}${moved?' moved':''}" draggable="true" data-key="${id}"><div class="tm">${moved?'verplaatst':t[0]}</div><div><label class="tk">${cb(id)}<span><span class="tag t-${t[1]}">${TAGN[t[1]]}</span> ${esc(t[2])}${moved?` <small class="was">was ${short(x.orig)}, ${t[0]}</small>`:''}</span></label>${sub}<select class="mv" data-mv="${id}" aria-label="Verplaats naar andere dag">${opts}</select></div></li>`;
 }
 
-const range=(a,b)=>{const r=[];for(let d=a;d<=b;d=add(d,1))r.push(d);return r};
-document.getElementById('days1').innerHTML=range(START,mk('2026-12-13')).map(dayCard).join('');
-document.getElementById('days2').innerHTML=range(mk('2026-12-14'),mk('2026-12-20')).map(dayCard).join('');
-document.getElementById('vdays').innerHTML=range(VAK,END).map(d=>{
- const k=ds(d);
- return `<article class="day" id="d-${k}"><div class="dhd"><h3>${DAY[d.getDay()]} <small>${d.getDate()} ${MON[d.getMonth()]}${k==='2026-12-25'?' · Kerstmis':k==='2026-12-24'?' · Kerstavond':k==='2026-12-31'?' · Oudejaar':k==='2027-01-01'?' · Nieuwjaar':''}</small><span class="badge" hidden>Vandaag</span></h3><span class="cnt"></span></div><div class="bar"><i></i></div>${habits(d)}</article>`;
-}).join('');
+function dayCard(d){
+ const k=ds(d),p=P[k]||{};
+ const title=`${DAY[d.getDay()]} <small>${d.getDate()} ${MON[d.getMonth()]}${FEEST[k]||''}</small>`;
+ const here=TASKS.filter(x=>x.orig===k&&(!x.t[1]||where(x)===k));
+ const inn=TASKS.filter(x=>x.orig!==k&&where(x)===k);
+ let body=p.wed?`<div class="wedtxt">Leeg · inloopavond</div><p class="dnote">${esc(p.wed)}</p>`:(p.note?`<p class="dnote">${esc(p.note)}</p>`:'');
+ body+=`<ul class="tasks">${here.map(x=>taskLi(x,k)).join('')}${inn.map(x=>taskLi(x,k)).join('')}</ul>`;
+ return `<article class="day${p.wed?' wed':''}" id="d-${k}" data-day="${k}"><div class="dhd"><h3>${title}<span class="badge" hidden>Vandaag</span></h3><span class="cnt"></span></div><div class="bar"><i></i></div>${habits(d)}${body}</article>`;
+}
+
+function renderDays(){
+ const y=window.scrollY;
+ document.getElementById('days1').innerHTML=range(START,mk('2026-12-13')).map(dayCard).join('');
+ document.getElementById('days2').innerHTML=range(mk('2026-12-14'),mk('2026-12-20')).map(dayCard).join('');
+ document.getElementById('vdays').innerHTML=range(VAK,END).map(dayCard).join('');
+ document.querySelectorAll('.day').forEach(upDay);
+ markToday();
+ const n=Object.keys(st.mv).length,rb=document.getElementById('resetMv');
+ rb.hidden=!n;rb.textContent='Verplaatsingen terugzetten ('+n+')';
+ window.scrollTo(0,y);
+}
+function moveTo(key,day){
+ const x=TASKS.find(t=>t.key===key);if(!x||!day)return;
+ if(day===x.orig)delete st.mv[key];else st.mv[key]=day;
+ save();renderDays();
+ const el=document.querySelector(`li[data-key="${key}"]`);
+ if(el){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1200)}
+}
+renderDays();
+
+let dragKey=null;
+document.addEventListener('dragstart',e=>{
+ const li=e.target.closest&&e.target.closest('li[data-key]');if(!li)return;
+ dragKey=li.dataset.key;li.classList.add('dragging');document.body.classList.add('dragon');
+ try{e.dataTransfer.setData('text/plain',dragKey);e.dataTransfer.effectAllowed='move'}catch(_){}
+});
+document.addEventListener('dragend',()=>{
+ dragKey=null;document.body.classList.remove('dragon');
+ document.querySelectorAll('.dragging,.over').forEach(el=>el.classList.remove('dragging','over'));
+});
+document.addEventListener('dragover',e=>{
+ const day=dragKey&&e.target.closest&&e.target.closest('.day');if(!day)return;
+ e.preventDefault();
+ document.querySelectorAll('.day.over').forEach(el=>{if(el!==day)el.classList.remove('over')});
+ day.classList.add('over');
+});
+document.addEventListener('drop',e=>{
+ const day=dragKey&&e.target.closest&&e.target.closest('.day');if(!day)return;
+ e.preventDefault();const k=dragKey;dragKey=null;document.body.classList.remove('dragon');
+ moveTo(k,day.dataset.day);
+});
+document.addEventListener('change',e=>{
+ const s=e.target;if(s.matches&&s.matches('select[data-mv]'))moveTo(s.dataset.mv,s.value);
+});
+document.getElementById('resetMv').addEventListener('click',()=>{st.mv={};save();renderDays()});
+
 if(!Array.isArray(st.extra))st.extra=[];
 function vlist(){
  document.getElementById('vlist').innerHTML=VAKL.map((v,i)=>`<li class="${st['vak|'+i]?'ok':''}"><label>${cb('vak|'+i)}<span>${esc(v[0])}${v[1]?`<small>${esc(v[1])}</small>`:''}</span></label></li>`).join('')
