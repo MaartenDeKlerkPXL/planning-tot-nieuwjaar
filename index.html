@@ -119,7 +119,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
    <h3>Als iets uitloopt</h3>
    <ol>
     <li>Eerst de woensdagavond gebruiken, daarna 22:15–23:00.</li>
-    <li>Volgorde bij krapte: UX-testen + werkplekleren (13/12) → Data vis, UI v3 en PM-groepswerk (20/12) → PM-studie.</li>
+    <li>Volgorde bij krapte: werkplekleren (13/12) → Data vis, UI PE3, UX PE3 en PM-groepswerk (20/12) → PM-studie.</li>
     <li>Niet af? Laat het vinkje leeg en zet het op de eerstvolgende woensdag.</li>
     <li>Eerlijk: de weekenden van 12–13 en 19–20 zijn vol. Daar zit de speling vooral in de woensdagen en de avonden.</li>
    </ol>
@@ -132,7 +132,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
     <ul>
      <li>Ma 7 is vol: UX-testen deel 2, Data vis AI-controle en de start van werkplekleren. Daarom staat de UI-feedback in één blok op di 8. Pricing desktop start do 10.</li>
      <li>Woensdagtaken weg: hoofdinzicht + moodboard → vr 11, Pricing afmaken → ma 14, Data vis feedback verwerken → do 17, SaaS mobiel S1/S2/S4-E → za 19.</li>
-     <li>Za 12 gaat deels naar de nieuwe UX-testen (deadline 13/12), daarom stijlgids + deck v1 samen op zo 13.</li>
+     <li>Za 12 gaat deels naar de nieuwe UX-testen, daarom stijlgids + deck v1 samen op zo 13. UX PE3 moet nu pas op 20/12 binnen, maar de testen blijven op za 12 staan: zo houd je speling.</li>
      <li>Contact desktop → di 15, app shell mobiel → za 19. UI-mobiel valt op za 19, wat in je UI-plan speling was.</li>
      <li>Data vis inleveren → zo 20 (deadline 20/12), zodat za 19 helemaal voor UI-mobiel is.</li>
      <li>PM-groepswerk (±3 u) in de laatste week, vr 18 + zo 20.</li>
@@ -181,13 +181,13 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
 </style>
 <section class="band week" id="w1"><div class="wrap">
  <h2>Week 1 · 6 – 13 december</h2>
- <p class="wsub" id="w1p">Deadlines zondag 13/12: alle UX-testen PE3 en werkplekleren (2 problemen).</p>
+ <p class="wsub" id="w1p">Deadline zondag 13/12: werkplekleren (2 problemen). De UX-testen staan deze week, ook al is UX PE3 pas op 20/12.</p>
  <div class="days" id="days1"></div>
 </div></section>
 
 <section class="band week" id="w2" style="padding-top:0"><div class="wrap">
  <h2>Week 2 · 14 – 20 december</h2>
- <p class="wsub" id="w2p">Zondag 20/12: Data vis, UI v3 en PM-groepswerk inleveren.</p>
+ <p class="wsub" id="w2p">Zondag 20/12: Data vis, UI PE3, UX PE3 en PM-groepswerk inleveren.</p>
  <div class="days" id="days2"></div>
 </div></section>
 
@@ -312,12 +312,13 @@ const P={
  ['15:00–16:30','ui','SaaS mobiel: S1, S2, S4-E'],
  ['16:45–18:15','ui','SaaS mobiel: S4, S5, S7, S8 + je naam bij alle frames'],
  ['19:30–20:30','pm','H02 Faseren studeren',H2]]},
-'2026-12-20':{note:'Deadlinedag: Data vis, UI v3 en PM-groepswerk.',t:[
+'2026-12-20':{note:'Deadlinedag: Data vis, UI PE3, UX PE3 en PM-groepswerk.',t:[
  ['09:30–11:30','dv','Alles laatste keer nakijken, PDF\'s exporteren, ZIP maken en INLEVEREN'],
  ['11:45–13:30','pm','Groepswerk afwerken + inleveren'],
- ['14:30–17:00','ui','Afronden: kruisreview Kayd · UI kit opruimen (exportpagina weg, geen dubbele componenten) · rijen 2.5, bijdragentabel, AI-overzicht · hernoemen naar v3, PDF exporteren, link checken'],
+ ['14:30–17:00','ui','Afronden: kruisreview Kayd · UI kit opruimen (exportpagina weg, geen dubbele componenten) · rijen 2.5, bijdragentabel, AI-overzicht · PE3-versie: hernoemen, PDF exporteren, link checken'],
  ['17:15–18:30','pm','H03 Organiseren studeren + H01–H03 herhalen',H3],
- ['avond','','Vrij · kerstvakantie']]}
+ ['19:00–19:45','ux','UX PE3 laatste check + inleveren (mag ook eerder, zodra alles verwerkt is)'],
+ ['na 19:45','','Vrij · kerstvakantie']]}
 };
 
 const VAKL=[
@@ -330,8 +331,8 @@ const VAKL=[
 ];
 
 const EV=[
- ['UX-testen PE3 + werkplekleren','2026-12-13T23:59',0],
- ['Data vis + UI v3 + PM-groepswerk','2026-12-20T23:59',0],
+ ['Werkplekleren','2026-12-13T23:59',0],
+ ['Data vis + UI PE3 + UX PE3 + PM-groep','2026-12-20T23:59',0],
  ['Kerstvakantie','2026-12-21T00:00',1],
  ['Kerstavond','2026-12-24T18:00',1],
  ['Kerstmis','2026-12-25T00:00',1],
