@@ -97,7 +97,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
    <div class="tot" id="tot"></div>
   </div>
   <div class="scroll"><div class="grid" id="hgrid"></div></div>
-  <p class="hnote">Push-ups starten maandag 7 december op 20 en gaan om de 2 dagen +2 omhoog, tot 44 op nieuwjaar. In sets mag. Zwaar? Herhaal het getal van gisteren, dat telt ook. Water: 4 × 0,5 L = 2 L per dag. Tip voor brightnews.online: maak de posts per paar dagen tegelijk en plan ze in (Meta Business Suite voor Instagram + Facebook, LinkedIn heeft zelf een planfunctie). Het dagvinkje is dan gewoon checken of hij live staat.</p>
+  <p class="hnote">Push-ups beginnen opnieuw op maandag 14 december bij 20 en gaan om de 2 dagen +2 omhoog, tot 38 op nieuwjaar. In sets mag. Zwaar? Herhaal het getal van gisteren, dat telt ook. Water: 4 × 0,5 L = 2 L per dag. Tip voor brightnews.online: maak de posts per paar dagen tegelijk en plan ze in (Meta Business Suite voor Instagram + Facebook, LinkedIn heeft zelf een planfunctie). Het dagvinkje is dan gewoon checken of hij live staat.</p>
  </div>
 </section>
 
@@ -132,11 +132,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
    <h3>Alleen als er tijd over is</h3>
    <ul>
     <li>PM H01–H03 studeren (staat anders in de kerstvakantie).</li>
-    <li>Data vis p06: vier sterke en zwakke voorbeelden.</li>
-    <li>Data vis p11–15: de visualregels gelijkzetten met je schetsen.</li>
-    <li>Data vis p08: stijlgids bijwerken met de definitieve beeldtaal en het raster.</li>
-    <li>Data vis p16: feedback van je medestudent (“te druk”, kleuren van Hasselt).</li>
-    <li>Data vis eigenlijk: illustraties zelf tekenen, datavisuals zelf opbouwen, koppen in eigen woorden. Je kiest voor alleen eigen iconen en een laatste check.</li>
+    <li>Data vis p06 (voorbeelden), p08 (stijlgids) of de visualregels op p11–15. Die staan ook in de buffer van do 17.</li>
    </ul>
    <details>
     <summary>Wat er veranderd is (13/12, 16:45)</summary>
@@ -263,7 +259,8 @@ const DN=['zo','ma','di','wo','do','vr','za'];
 const DAY=['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'];
 const MON=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
 const START=mk('2026-12-13'),HAB0=mk('2026-12-07'),VAK=mk('2026-12-21'),END=mk('2027-01-01');
-const push=d=>{const n=Math.round((d-HAB0)/864e5);return n<0?0:20+2*Math.floor(n/2)};
+const PU0=mk('2026-12-14');
+const push=d=>{const n=Math.round((d-PU0)/864e5);return n<0?0:20+2*Math.floor(n/2)};
 const schoolDay=d=>d<VAK&&d.getDay()>0&&d.getDay()<6;
 const WL=d=>schoolDay(d)?['voor de pauze','in de pauze','na de pauze','voor de avond']:['ochtend','middag','namiddag','avond'];
 
@@ -280,26 +277,29 @@ const P={
  ['22:00–23:00','ui','Bronnen bij de klantlogo’s invullen (nu staat er “aanvullen”) + moodboard checken: klopt het nog met het eindresultaat (navy, lichtblauw, kaarten met uitsparing)?'],
  S]},
 '2026-12-14':{t:[
- ['in de les','les','Data vis: feedback vragen aan de lector (verplicht) + screenshots maken'],
+ ['in de les','les','Data vis: feedback vragen aan de lector (verplicht). Schrijf mee wat er gezegd wordt.'],
  ['in de les','les','UI: je werk bespreken met Jonas (verplicht, ma of di)'],
  ['overdag','ui','Kayd vragen: kruisreview + de gedeelde navbar op Home en Functionaliteiten zetten'],
  ['19:00–21:00','ux','Natesten afnemen'],
  ['21:00–21:45','ui','Dubbele SaaS-schermen opruimen: kies tussen de losse S1–S8 en het frame “SaaS Maarten”'],
  ['21:45–23:30','ui','SaaS desktop afwerken, licht en donker (deel 1): S1–S8'],
  ['na 23:30','','Speling']]},
-'2026-12-15':{note:'Data vis-avond (je teammate heeft training).',t:[
- ['19:00–21:00','dv','Deck: je eigen iconen erin en alles nog eens overlopen'],
- ['21:00–22:00','dv','Kleine fixes in het deck + p15 en p16',['Slide 05: bij de kwartielen “59 standen, zonder S03 en S47”','Slide 06: klopt de kop “het glas dat het meest uitdeelt”?','Slide 07: samenstelling van In orde aanvullen uit je Excel','Slide 10: regel AI-vermelding aanpassen','p15: AI-vermelding aanvullen (Claude: opmaak dossier, vormstudie, referentieslides als vertrekpunt; Gemini als je die beelden gebruikte)','p16: feedback van de lector met screenshots']],
- ['22:00–23:00','dv','Vormstudie p07: drie conceptschetsen + je keuze'],
- S]},
+'2026-12-15':{note:'Data vis-avond, het meeste werk voor Data vis. Na 22:00 vrij.',t:[
+ ['19:00–19:25','dv','Schets van slide 10 + zes snelle standaardgrafieken (vorm A, slides 03–08). Eén foto, in Figma zetten → Claude plaatst ze op p09–10 en p15'],
+ ['19:25–20:15','dv','Feedback van de lector verwerken in het deck. Notities naar Claude voor rij 2 op p16 (voor/na)'],
+ ['20:15–21:00','dv','Koppen en annotaties van het deck herschrijven in je eigen woorden (Claude kijkt de cijfers na)'],
+ ['21:00–22:00','dv','Eindreflectie schrijven: vier assen, scores en je belangrijkste les'],
+ ['na 22:00','','Speling / vrij']]},
 '2026-12-16':{t:[
  ['19:00–21:00','pm','Groepswerk (moment 1)'],
  ['21:00–23:00','ux','UX PE3: alles netjes verwerken in één document (deel 1)'],
  S]},
-'2026-12-17':{note:'Data vis-avond. Na 22:00 alleen solo schrijfwerk voor UI.',t:[
- ['19:00–20:00','dv','Vormstudie: de twaalf lege vakken op p09–10 + schets van slide 10 op p15'],
- ['20:00–21:00','dv','Checks opnieuw (tekst ≥ 20 px, contrast ≥ 4,5:1, grijstinten, anatomie) en op p17 zetten'],
- ['21:00–22:00','dv','Eindreflectie (max. 1 A4, layout staat klaar) → Data vis klaar om in te leveren'],
+'2026-12-17':{note:'Data vis-avond: afwerken en klaarzetten. Na 22:00 alleen solo schrijfwerk voor UI.',t:[
+ ['19:00–19:50','dv','Eigen tekenwerk laatste assets: slinger, ecocoin, tegoedbon en ober → Claude wisselt ze om (“Eigen assets” ✓)'],
+ ['19:50–20:20','dv','Eindreflectie nalezen en inkorten tot 1 A4'],
+ ['20:20–20:45','dv','Checks herhalen (p17) + exportcheck (Claude)'],
+ ['20:45–21:30','dv','Klaarzetten om in te leveren',['Vier PDF’s exporteren','Bestanden hernoemen','Excel en Figma-link erbij','ZIP maken: DeKlerk_Maarten_DataVis_PE3.zip']],
+ ['21:30–22:00','','Buffer · als er tijd over is: p06 (voorbeelden), p08 (stijlgids) of de visualregels op p11–15'],
  ['22:00–23:30','ui','2.5 Feedback & wijzigingen: per wijziging wat, welke feedback en waarom',['Jonas ronde 1 en 2','De peerreview','De mobiele fixes','De hover-states','De logo’s en reviews']],
  ['na 23:30','','Speling']]},
 '2026-12-18':{wed:'Iets van deze week nog niet af? Dan hier. Anders: vrij.',t:[
@@ -315,7 +315,7 @@ const P={
  ['23:00–23:30','ui','Bijdragentabel (je rijen + wie wat nakeek) + AI-overzicht: wat AI deed, dat je het gecontroleerd hebt en wat je zelf aanpaste'],
  ['na 23:30','','Klaar']]},
 '2026-12-20':{note:'Alleen inleveren, geen nieuw werk. Deadline vandaag.',t:[
- ['10:00–11:30','dv','Data vis exporteren + INLEVEREN',['PDF dossier (19 p.) + opgekuiste Excel','PDF vormstudie','PDF deck + deelbare Figma-link','PDF eindreflectie','Nakijken op ontbrekende beelden en lettertypes (puntverlies in PE2)','Alles in één ZIP: DeKlerk_Maarten_DataVis_PE3.zip']],
+ ['10:00–10:15','dv','Data vis: ZIP uploaden op Blackboard (alles staat al klaar)'],
  ['11:30–12:00','ux','UX PE3 inleveren'],
  ['12:00–12:30','pm','PM-groepswerk inleveren'],
  ['13:30–14:30','ui','UI PE3 inleveren',['Bestand hernoemen naar groepsnr_brandify-v3','PDF exporteren','Deellink testen in een incognitovenster','Inleveren']],
@@ -350,7 +350,7 @@ function habits(d){
  const k=ds(d);
  let h=['ig','fb','li'].map((p,i)=>`<label class="pill">${cb(k+'|'+p)} ${['Instagram','Facebook','LinkedIn'][i]}</label>`).join('');
  {
-  h+=`<label class="pill pu">${cb(k+'|pu')} ${push(d)} push-ups</label>`;
+  if(d>=PU0)h+=`<label class="pill pu">${cb(k+'|pu')} ${push(d)} push-ups</label>`;
   const wl=WL(d);
   h+=`<div class="wlab">Water 2 L</div>`+wl.map((w,i)=>`<label class="pill">${cb(k+'|w'+i)} 0,5 L ${w}</label>`).join('');
  }
@@ -464,7 +464,7 @@ const ALL=range(START,END);
 function upGrid(){
  const tk=ds(new Date());
  let h='<div></div>'+ALL.map(d=>`<div class="dh${d.getDay()===0?' sun':''}" title="${d.getDate()} ${MON[d.getMonth()]}">${d.getDate()}</div>`).join('');
- const rows=[['Posts',d=>['ig','fb','li'].map(p=>ds(d)+'|'+p),d=>d>=HAB0],['Push-ups',d=>[ds(d)+'|pu'],d=>d>=HAB0],['Water',d=>[0,1,2,3].map(i=>ds(d)+'|w'+i),d=>d>=HAB0]];
+ const rows=[['Posts',d=>['ig','fb','li'].map(p=>ds(d)+'|'+p),d=>d>=HAB0],['Push-ups',d=>[ds(d)+'|pu'],d=>d>=PU0],['Water',d=>[0,1,2,3].map(i=>ds(d)+'|w'+i),d=>d>=HAB0]];
  let pu=0,w=0,po=0,pt=0;
  rows.forEach(r=>{
   h+=`<div class="rl">${r[0]}</div>`;
