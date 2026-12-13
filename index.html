@@ -59,7 +59,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
   <div class="top">
    <div>
     <h1>Planning tot nieuwjaar</h1>
-    <p class="lede">Zondag 6 december t/m 1 januari. Twee weken school en deadlines, daarna kerstvakantie. Op weekdagen werk je tot 22:00, daarna is het speling. Deze week is vrijdag ook een werkavond.</p>
+    <p class="lede">Zondag 13 december t/m 1 januari. Twee weken school en deadlines, daarna kerstvakantie. Op weekdagen werk je tot 22:00, daarna is het speling. Deze week is vrijdag ook een werkavond.</p>
     <div class="tools">
      <button class="btn" id="goToday">Naar vandaag</button>
      <button class="btn ghost" id="goVak">Kerstvakantie</button>
@@ -81,7 +81,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
 .tot{display:flex;flex-wrap:wrap;gap:22px}
 .tot div{font-size:14px;color:var(--mute)}
 .tot b{display:block;font-size:28px;font-weight:800;color:var(--ink);line-height:1.1;white-space:nowrap}
-.grid{display:grid;grid-template-columns:7.5em repeat(27,minmax(14px,1fr));gap:3px;min-width:560px;align-items:center}
+.grid{display:grid;grid-template-columns:7.5em repeat(20,minmax(14px,1fr));gap:3px;min-width:560px;align-items:center}
 .grid .rl{font-size:14px;color:var(--mute);white-space:nowrap}
 .grid .c{height:24px;border-radius:4px;background:var(--cell)}
 .grid .c.na{background:transparent;border:1px dashed var(--line)}
@@ -140,7 +140,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
    <details>
     <summary>Wat er veranderd is (13/12)</summary>
     <ul>
-     <li>Wat niet gelukt is, staat opnieuw ingepland vanaf vandaag. Op de dagen ervoor staat alleen nog wat klaar is.</li>
+     <li>Wat niet gelukt is, staat opnieuw ingepland vanaf vandaag. De dagen vóór 13/12 zijn weg.</li>
      <li>Vandaag: alle UX-voortesten, het OnStage-formulier en 's avonds de testen verwerken. Ma 14 de natesten, wo 16 het UX-document.</li>
      <li>Data vis alleen het ‘moet’, verdeeld over di 15, do 17, za 19 en de oplevering zo 20.</li>
      <li>Vrijdag 18 is een werkavond (PM-groepswerk). Het tweede PM-moment is za 19.</li>
@@ -204,8 +204,8 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
 @media(max-width:420px){.tasks>li{grid-template-columns:minmax(0,1fr)}.tm{min-width:0}}
 </style>
 <section class="band week" id="w1"><div class="wrap">
- <h2>Week 1 · 6 – 13 december</h2>
- <p class="wsub" id="w1p">Werkplekleren is ingeleverd. Vanaf zondag 13 begint de eindsprint.</p>
+ <h2>Zondag 13 december</h2>
+ <p class="wsub" id="w1p">Vandaag begint de eindsprint naar 20/12.</p>
  <div class="days" id="days1"></div>
 </div></section>
 
@@ -262,7 +262,7 @@ const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const DN=['zo','ma','di','wo','do','vr','za'];
 const DAY=['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'];
 const MON=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
-const START=mk('2026-12-06'),HAB0=mk('2026-12-07'),VAK=mk('2026-12-21'),END=mk('2027-01-01');
+const START=mk('2026-12-13'),HAB0=mk('2026-12-07'),VAK=mk('2026-12-21'),END=mk('2027-01-01');
 const push=d=>{const n=Math.round((d-HAB0)/864e5);return n<0?0:20+2*Math.floor(n/2)};
 const schoolDay=d=>d<VAK&&d.getDay()>0&&d.getDay()<6;
 const WL=d=>schoolDay(d)?['voor de pauze','in de pauze','na de pauze','voor de avond']:['ochtend','middag','namiddag','avond'];
