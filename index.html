@@ -59,7 +59,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
   <div class="top">
    <div>
     <h1>Planning tot nieuwjaar</h1>
-    <p class="lede">Zondag 13 december t/m 1 januari. Twee weken school en deadlines, daarna kerstvakantie. Vrijdag is inloopavond. Op de andere avonden mag het tot 23:00 of later. Zondag 20 lever je alleen nog in.</p>
+    <p class="lede">Zondag 13 december t/m 1 januari. Twee weken school en deadlines, daarna kerstvakantie. Deze week geen inloopavond: elke avond mag tot 23:00 of later, en zaterdag overdag klus je bij Martijn. Zondag 20 lever je alleen nog in.</p>
     <div class="tools">
      <button class="btn" id="goToday">Naar vandaag</button>
      <button class="btn ghost" id="goVak">Kerstvakantie</button>
@@ -118,7 +118,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
   <div class="box">
    <h3>Als iets uitloopt</h3>
    <ol>
-    <li>Vrijdag 18 is je inloopavond: alles wat uitloopt, schuift daarheen.</li>
+    <li>Er is deze week geen inloopavond meer. Speling zit alleen na 23:00–23:30 en op zondag na het inleveren.</li>
     <li>Dinsdag en donderdag zijn Data vis-avonden: dan heeft je teammate training. Na 22:00 op donderdag staat alleen solo schrijfwerk voor UI.</li>
     <li>Zondag 20 lever je alleen nog in. Alles moet dus zaterdagavond af zijn.</li>
     <li>Loopt UI uit? Laat dan eerst de motion in de SaaS en de moodboard-check vallen.</li>
@@ -139,7 +139,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
     <ul>
      <li>UI al klaar: Pricing en Contact (desktop, mobiel, dark), app shell mobiel, foundations v2, feedback van Jonas, navbar, hover, motion op de marketingsite, prototype marketing, bronnenpagina, fontmodus.</li>
      <li>UI die nog moet: SaaS (opruimen, desktop, mobiel, prototype, motion), documentatie, opruimen, zelf controleren, Jonas en Kayd. Verdeeld over ma 14, do 17 (na 22:00) en za 19.</li>
-     <li>Vrijdag is weer inloopavond. Avonden lopen nu tot 23:00 of 23:30.</li>
+     <li>Za 19 klussen bij Martijn (09:00–17:00), werken pas vanaf 19:00. Vrijdag 18 is daarom een volle werkavond. UI-opruimen staat op di 15 na 22:00.</li>
      <li>Zondag 20 heeft alleen inlevertaken, met exporteren en nakijken erbij.</li>
      <li>PM-groepswerk: wo 16 en za 19. UX-document: wo 16 en za 19.</li>
     </ul>
@@ -284,16 +284,17 @@ const P={
  ['21:00–21:45','ui','Dubbele SaaS-schermen opruimen: kies tussen de losse S1–S8 en het frame “SaaS Maarten”'],
  ['21:45–23:30','ui','SaaS desktop afwerken, licht en donker (deel 1): S1–S8'],
  ['na 23:30','','Speling']]},
-'2026-12-15':{note:'Data vis-avond, het meeste werk voor Data vis. Na 22:00 vrij.',t:[
+'2026-12-15':{note:'Data vis-avond, het meeste werk voor Data vis. Na 22:00 solo UI-opruimwerk.',t:[
  ['19:00–19:25','dv','Schets van slide 10 + zes snelle standaardgrafieken (vorm A, slides 03–08). Eén foto, in Figma zetten → Claude plaatst ze op p09–10 en p15'],
  ['19:25–20:15','dv','Feedback van de lector verwerken in het deck. Notities naar Claude voor rij 2 op p16 (voor/na)'],
  ['20:15–21:00','dv','Koppen en annotaties van het deck herschrijven in je eigen woorden (Claude kijkt de cijfers na)'],
  ['21:00–22:00','dv','Eindreflectie schrijven: vier assen, scores en je belangrijkste les'],
- ['na 22:00','','Speling / vrij']]},
+ ['22:00–23:00','ui','UI opruimen (solo)',['Pagina “Export — basiscomponenten (tijdelijk)” weg','App / Icon vervangen door de core Icons (opmerking Jonas)','Oude componenten Klantverhalen / CTA en Inspiration / CTA weg','Labels op Marketing — UI Cards nakijken']],
+ ['na 23:00','','Speling']]},
 '2026-12-16':{t:[
  ['19:00–21:00','pm','Groepswerk (moment 1)'],
- ['21:00–23:00','ux','UX PE3: alles netjes verwerken in één document (deel 1)'],
- S]},
+ ['21:00–23:30','ux','UX PE3: alles netjes verwerken in één document (deel 1)'],
+ ['na 23:30','','Speling']]},
 '2026-12-17':{note:'Data vis-avond: afwerken en klaarzetten. Na 22:00 alleen solo schrijfwerk voor UI.',t:[
  ['19:00–19:50','dv','Eigen tekenwerk laatste assets: slinger, ecocoin, tegoedbon en ober → Claude wisselt ze om (“Eigen assets” ✓)'],
  ['19:50–20:20','dv','Eindreflectie nalezen en inkorten tot 1 A4'],
@@ -302,18 +303,18 @@ const P={
  ['21:30–22:00','','Buffer · als er tijd over is: p06 (voorbeelden), p08 (stijlgids) of de visualregels op p11–15'],
  ['22:00–23:30','ui','2.5 Feedback & wijzigingen: per wijziging wat, welke feedback en waarom',['Jonas ronde 1 en 2','De peerreview','De mobiele fixes','De hover-states','De logo’s en reviews']],
  ['na 23:30','','Speling']]},
-'2026-12-18':{wed:'Iets van deze week nog niet af? Dan hier. Anders: vrij.',t:[
- ['19:00–19:45','stage','Logboek invullen + weekverslag']]},
-'2026-12-19':{note:'Laatste werkdag. Morgen lever je alleen nog in.',t:[
- ['09:00–11:30','ui','SaaS desktop afwerken, licht en donker (deel 2): S1–S8 + de foutschermen'],
- ['11:45–13:15','ui','SaaS mobiel afwerken (frame “SaaS Maarten — Mobile (390)”)',['S1: Getting Started-kaart beter herschikken','S8: Brand ready en Next steps beter herschikken','S2, S4-E en S5 (wizard) afwerken','Je naam bij de frames']],
- ['14:00–16:00','pm','Groepswerk (moment 2) + klaarzetten om in te leveren'],
- ['16:15–17:45','ui','SaaS-prototype + motion',['Wizard S1 tot S8 doorklikbaar','De foutroute','Smart Animate tussen de wizardstappen','Stepper en progress bewegen mee']],
- ['18:00–19:00','ux','UX PE3-document afwerken (deel 2) → klaar om in te leveren'],
- ['20:00–21:00','ui','Opruimen + kruisreview van Kayd verwerken',['Pagina “Export — basiscomponenten (tijdelijk)” weg','App / Icon vervangen door de core Icons (opmerking Jonas)','Oude componenten Klantverhalen / CTA en Inspiration / CTA weg','Labels op Marketing — UI Cards nakijken']],
- ['21:00–23:00','ui','Zelf controleren (AI-werk), per pagina in licht, donker en mobiel',['Lettertype: overal Acumin Pro, nergens Inter of een vervangfont','Geen tekst buiten vlakken, geen overlap, witruimte consistent (hero’s, Get in touch, FAQ, CTA, prijskaart, contacttegels)','Teksten: geen “Liese Peeters”, “Value” of “Lorem”, alles Engels, geen tikfouten, bedragen Monthly/Yearly kloppen','Contrast ≥ 4,5:1 op lichtblauw, navy en grijs (ook dark mode), logo’s zichtbaar in licht en donker','Componenten zijn instances (niet detached), desktop en mobiel gebruiken dezelfde','Prototype desktop: nav- en footerlinks, thema-schakelaar, Monthly/Yearly, FAQ’s, hover','Prototype mobiel + dark: menu openen, sluiten, ernaast klikken, menulinks, plan-tabs, niet op een lichte pagina belanden','Bronnen: Unsplash-links en fotografennamen kloppen','Elk frame heeft “maker: Maarten”, geen dubbele of oude componenten']],
- ['23:00–23:30','ui','Bijdragentabel (je rijen + wie wat nakeek) + AI-overzicht: wat AI deed, dat je het gecontroleerd hebt en wat je zelf aanpaste'],
- ['na 23:30','','Klaar']]},
+'2026-12-18':{note:'Werkavond: zaterdag kun je pas vanaf 19:00.',t:[
+ ['19:00–19:45','stage','Logboek invullen + weekverslag'],
+ ['19:45–21:45','pm','Groepswerk (moment 2) + klaarzetten om in te leveren'],
+ ['21:45–23:30','ui','SaaS desktop afwerken, licht en donker (deel 2): S1–S8 + de foutschermen'],
+ ['na 23:30','','Speling']]},
+'2026-12-19':{note:'Overdag klussen bij Martijn. Vanavond alles afmaken, morgen lever je alleen nog in.',t:[
+ ['09:00–17:00','','Klussen bij Martijn'],
+ ['19:00–20:15','ui','SaaS mobiel afwerken (frame “SaaS Maarten — Mobile (390)”)',['S1: Getting Started-kaart beter herschikken','S8: Brand ready en Next steps beter herschikken','S2, S4-E en S5 (wizard) afwerken','Je naam bij de frames']],
+ ['20:15–21:00','ui','SaaS-prototype',['Wizard S1 tot S8 doorklikbaar','De foutroute','Motion (Smart Animate, stepper, progress) alleen als er tijd is']],
+ ['21:00–21:30','ux','UX PE3-document afwerken → klaar om in te leveren'],
+ ['21:30–23:30','ui','Kruisreview van Kayd verwerken + zelf controleren (AI-werk), per pagina in licht, donker en mobiel',['Lettertype: overal Acumin Pro, nergens Inter of een vervangfont','Geen tekst buiten vlakken, geen overlap, witruimte consistent (hero’s, Get in touch, FAQ, CTA, prijskaart, contacttegels)','Teksten: geen “Liese Peeters”, “Value” of “Lorem”, alles Engels, geen tikfouten, bedragen Monthly/Yearly kloppen','Contrast ≥ 4,5:1 op lichtblauw, navy en grijs (ook dark mode), logo’s zichtbaar in licht en donker','Componenten zijn instances (niet detached), desktop en mobiel gebruiken dezelfde','Prototype desktop: nav- en footerlinks, thema-schakelaar, Monthly/Yearly, FAQ’s, hover','Prototype mobiel + dark: menu openen, sluiten, ernaast klikken, menulinks, plan-tabs, niet op een lichte pagina belanden','Bronnen: Unsplash-links en fotografennamen kloppen','Elk frame heeft “maker: Maarten”, geen dubbele of oude componenten']],
+ ['23:30–00:00','ui','Bijdragentabel (je rijen + wie wat nakeek) + AI-overzicht: wat AI deed, dat je het gecontroleerd hebt en wat je zelf aanpaste']]},
 '2026-12-20':{note:'Alleen inleveren, geen nieuw werk. Deadline vandaag.',t:[
  ['10:00–10:15','dv','Data vis: ZIP uploaden op Blackboard (alles staat al klaar)'],
  ['11:30–12:00','ux','UX PE3 inleveren'],
