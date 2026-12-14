@@ -59,7 +59,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
   <div class="top">
    <div>
     <h1>Planning tot nieuwjaar</h1>
-    <p class="lede">Maandag 14 december t/m 1 januari. Twee weken school en deadlines, daarna kerstvakantie. Deze week geen inloopavond: elke avond mag tot 23:00 of later, en zaterdag overdag klus je bij Martijn. Zondag 20 lever je alleen nog in.</p>
+    <p class="lede">Dinsdag 15 december t/m 1 januari. Eén week deadlines, daarna kerstvakantie. Deze week geen inloopavond: elke avond mag tot 23:00 of later, en zaterdag overdag klus je bij Martijn. Zondag 20 lever je alleen nog in.</p>
     <div class="tools">
      <button class="btn" id="goToday">Naar vandaag</button>
      <button class="btn ghost" id="goVak">Kerstvakantie</button>
@@ -81,7 +81,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
 .tot{display:flex;flex-wrap:wrap;gap:22px}
 .tot div{font-size:14px;color:var(--mute)}
 .tot b{display:block;font-size:28px;font-weight:800;color:var(--ink);line-height:1.1;white-space:nowrap}
-.grid{display:grid;grid-template-columns:7.5em repeat(19,minmax(14px,1fr));gap:3px;min-width:560px;align-items:center}
+.grid{display:grid;grid-template-columns:7.5em repeat(18,minmax(14px,1fr));gap:3px;min-width:560px;align-items:center}
 .grid .rl{font-size:14px;color:var(--mute);white-space:nowrap}
 .grid .c{height:24px;border-radius:4px;background:var(--cell)}
 .grid .c.na{background:transparent;border:1px dashed var(--line)}
@@ -120,9 +120,9 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
    <ol>
     <li>Er is deze week geen inloopavond meer. Speling zit alleen na 23:00–23:30 en op zondag na het inleveren.</li>
     <li>Voorrang: eerst Data vis en UX afwerken, daarna pas UI. Dinsdag doe je na Data vis UX af tot het klaar is.</li>
-    <li>Dinsdag en donderdag zijn Data vis-avonden: dan heeft je teammate training. Na 22:00 op donderdag staat alleen solo schrijfwerk voor UI.</li>
+    <li>Dinsdag en donderdag zijn Data vis-avonden: dan heeft je teammate training.</li>
     <li>Zondag 20 lever je alleen nog in. Alles moet dus zaterdagavond af zijn.</li>
-    <li>Loopt UI uit? Laat dan eerst de moodboard-check en de mobiele menu-overlay vallen. Motion zelf moet erin.</li>
+    <li>Loopt motion uit? Laat dan eerst de mobiele menu-overlay vallen. Motion in de wizard moet erin.</li>
     <li>Afgevinkte taken verdwijnen meteen. Wil je ze terugzien, gebruik dan de knop hieronder.</li>
     <li>Niet af? Sleep de taak naar een andere dag. Op je telefoon gebruik je ‘Verplaats naar…’ onder de taak.</li>
    </ol>
@@ -139,10 +139,10 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
     <summary>Wat er veranderd is (13/12, 16:45)</summary>
     <ul>
      <li>UI al klaar: Pricing en Contact (desktop, mobiel, dark), app shell mobiel, SaaS desktop licht en donker (12 schermen + foutschermen), SaaS mobiel licht en donker, foundations v2, feedback van Jonas, navbar, hover, motion op de marketingsite, prototype marketing, bronnenpagina, fontmodus.</li>
-     <li>UI die nog moet: prototyping (wo 16), 2.5 afwerken (do 17), opruimen (vr 18), motion, bronnen, Kayd, controleronde en documentatie (za 19).</li>
+     <li>UI die nog moet: alleen motion (±4 u, wo 16 en vr 18) en controleren (±2 u, za 19 avond).</li>
      <li>Za 19 klussen bij Martijn (09:00–17:00), werken pas vanaf 19:00. Vrijdag 18 is daarom een volle werkavond. UI-opruimen staat op di 15 na 22:00.</li>
      <li>Zondag 20 heeft alleen inlevertaken, met exporteren en nakijken erbij.</li>
-     <li>PM-groepswerk: wo 16 en vr 18. UX: afwerken op di 15, alleen inleveren op zo 20. Natesten vallen weg.</li>
+     <li>PM-groepswerk: wo 16 en vr 18, elk max. 2 u. UX: afwerken op di 15, alleen inleveren op zo 20. OnStage is gedaan. Alles staat op hele uren.</li>
     </ul>
    </details>
   </div>
@@ -201,7 +201,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
 @media(max-width:420px){.tasks>li{grid-template-columns:minmax(0,1fr)}.tm{min-width:0}}
 </style>
 <section class="band week" id="w2"><div class="wrap">
- <h2>Week 2 · 14 – 20 december</h2>
+ <h2>Deze week · 15 – 20 december</h2>
  <p class="wsub" id="w2p">Zondag 20/12: Data vis, UI PE3, UX PE3 en PM-groepswerk inleveren.</p>
  <div class="days" id="days2"></div>
 </div></section>
@@ -253,7 +253,7 @@ const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const DN=['zo','ma','di','wo','do','vr','za'];
 const DAY=['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'];
 const MON=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
-const START=mk('2026-12-14'),HAB0=mk('2026-12-07'),VAK=mk('2026-12-21'),END=mk('2027-01-01');
+const START=mk('2026-12-15'),HAB0=mk('2026-12-07'),VAK=mk('2026-12-21'),END=mk('2027-01-01');
 const PU0=mk('2026-12-14');
 const push=d=>{const n=Math.round((d-PU0)/864e5);return n<0?0:20+2*Math.floor(n/2)};
 const schoolDay=d=>d<VAK&&d.getDay()>0&&d.getDay()<6;
@@ -265,49 +265,37 @@ const H3=['Wanneer is een project succesvol opgeleverd? (mandaat, scope creep)',
 
 const S=['na 23:00','','Speling'];
 const P={
-'2026-12-14':{note:'Vanavond wordt er niets meer gedaan. Feedback van de Data vis-lector is gevraagd, de natesten vallen weg.',t:[
- ['vanavond','','Vrij · niets meer gepland']]},
-'2026-12-15':{note:'Voorrang deze week: eerst Data vis en UX afwerken, daarna pas UI.',t:[
+'2026-12-15':{note:'Voorrang: eerst Data vis en UX afwerken.',t:[
  ['in de les','les','UX: conclusies sandbox 4 presenteren + feedback van de lector opschrijven'],
  ['in de les','les','UI: je werk bespreken met Jonas (verplicht)'],
  ['overdag','ux','Kayd vragen zijn notities in Figma te zetten (A/B-test P7 en P12, onboarding P13)'],
  ['overdag','ui','Kayd vragen: UI-kruisreview + de gedeelde navbar op Home en Functionaliteiten zetten'],
- ['19:00–19:25','dv','Schets van slide 10 + zes snelle standaardgrafieken (vorm A, slides 03–08). Eén foto, in Figma zetten → Claude plaatst ze op p09–10 en p15'],
- ['19:25–20:15','dv','Feedback van de lector verwerken in het deck. Notities naar Claude voor rij 2 op p16 (voor/na)'],
- ['20:15–21:00','dv','Koppen en annotaties van het deck herschrijven in je eigen woorden (Claude kijkt de cijfers na)'],
- ['21:00–22:00','dv','Eindreflectie schrijven: vier assen, scores en je belangrijkste les'],
+ ['19:00–22:00','dv','Data vis',['Schets van slide 10 + zes snelle standaardgrafieken (vorm A, slides 03–08). Eén foto, in Figma zetten → Claude plaatst ze op p09–10 en p15','Feedback van de lector verwerken in het deck. Notities naar Claude voor rij 2 op p16 (voor/na)','Koppen en annotaties van het deck herschrijven in je eigen woorden (Claude kijkt de cijfers na)','Eindreflectie schrijven: vier assen, scores en je belangrijkste les']],
  ['22:00 → klaar','ux','UX PE3 afwerken tot het klaar is om in te leveren',['Feedback van de les verwerken','Hoofdstuk 6: algemene conclusie, antwoord aan Lieven, MVP en roadmap, wat onzeker blijft','Notities van Kayd verwerken','Open keuzes in de grijze kaders invullen','PDF exporteren en de links nakijken']]]},
-'2026-12-16':{note:'UX nog niet helemaal af? Maak dat eerst af, dan pas UI.',t:[
- ['19:00–19:45','stage','OnStage: voorbereiding functioneringsgesprek invullen (deadline vandaag 23:59)'],
- ['19:45–21:45','pm','Groepswerk (moment 1)'],
- ['21:45–23:45','ui','Prototyping voor alles (deel 1 van ±4 u prototype + motion)',['Foutroute: S2-E kiezen en linken (de andere drie zijn gelinkt)','Wizard S1–S8 in licht desktop doorklikken en controleren','SaaS-prototype dark desktop','SaaS-prototype mobiel, licht en donker']],
- ['na 23:45','','Speling']]},
-'2026-12-17':{note:'Data vis-avond: afwerken en klaarzetten. Na 22:00 alleen solo schrijfwerk voor UI.',t:[
- ['19:00–19:50','dv','Eigen tekenwerk laatste assets: slinger, ecocoin, tegoedbon en ober → Claude wisselt ze om (“Eigen assets” ✓)'],
- ['19:50–20:20','dv','Eindreflectie nalezen en inkorten tot 1 A4'],
- ['20:20–20:45','dv','Checks herhalen (p17) + exportcheck (Claude)'],
- ['20:45–21:30','dv','Klaarzetten om in te leveren',['Vier PDF’s exporteren','Bestanden hernoemen','Excel en Figma-link erbij','ZIP maken: DeKlerk_Maarten_DataVis_PE3.zip']],
- ['21:30–22:00','','Buffer · als er tijd over is: p06 (voorbeelden), p08 (stijlgids) of de visualregels op p11–15'],
- ['22:00–23:00','ui','2.5 Feedback & wijzigingen afwerken (conceptpagina staat er al)',['Nalezen','Het werk van zo 13 erbij: mobiele SaaS en de dark-mode-fix','Conceptbanner weghalen']],
+'2026-12-16':{note:'UX nog niet helemaal af? Maak dat eerst af, dan pas motion.',t:[
+ ['19:00–21:00','pm','Groepswerk (moment 1)'],
+ ['21:00–23:00','ui','Motion in de SaaS (deel 1)',['Smart Animate tussen de wizardstappen','Stepper en voortgangsbalk groeien mee']],
  ['na 23:00','','Speling']]},
-'2026-12-18':{note:'Geen UX meer: deze avond is voor PM en UI.',t:[
- ['19:00–19:45','stage','Logboek invullen + weekverslag'],
- ['19:45–21:45','pm','Groepswerk (moment 2) + klaarzetten om in te leveren'],
- ['21:45–22:15','ui','Dubbele SaaS-schermen opruimen',['De losse S1–S8 bovenaan laten staan: dat zijn je bron-componenten','De twee dubbele S1-frames weg (in het lichte en het donkere frame)','Het extra prototype-startpunt “Flow 1” op S3 weg']],
- ['22:15–23:15','ui','UI opruimen',['Pagina “Export — basiscomponenten (tijdelijk)” weg','App / Icon vervangen door de core Icons (opmerking Jonas)','Oude componenten Klantverhalen / CTA en Inspiration / CTA weg','Labels op Marketing — UI Cards nakijken']],
- ['23:15–23:45','ui','Prototyping afwerken: wat woensdag niet af raakte'],
- ['na 23:45','','Speling']]},
-'2026-12-19':{note:'Overdag klussen bij Martijn. Vanavond alles afmaken, morgen lever je alleen nog in.',t:[
+'2026-12-17':{note:'Data vis-avond: afwerken en klaarzetten.',t:[
+ ['19:00–20:00','dv','Eigen tekenwerk laatste assets: slinger, ecocoin, tegoedbon en ober → Claude wisselt ze om (“Eigen assets” ✓)'],
+ ['20:00–21:00','dv','Eindreflectie nalezen en inkorten tot 1 A4 + checks herhalen (p17) + exportcheck (Claude)'],
+ ['21:00–22:00','dv','Klaarzetten om in te leveren',['Vier PDF’s exporteren','Bestanden hernoemen','Excel en Figma-link erbij','ZIP maken: DeKlerk_Maarten_DataVis_PE3.zip']],
+ ['na 22:00','','Vrij · als er tijd over is: p06, p08 of de visualregels op p11–15']]},
+'2026-12-18':{t:[
+ ['19:00–20:00','stage','Logboek invullen + weekverslag'],
+ ['20:00–22:00','pm','Groepswerk (moment 2) + klaarzetten om in te leveren'],
+ ['22:00–00:00','ui','Motion in de SaaS (deel 2)',['Wat woensdag niet af raakte','De mobiele menu-overlay']],
+ ['na 00:00','','Speling']]},
+'2026-12-19':{note:'Overdag klussen bij Martijn. Vanavond alles controleren, morgen lever je alleen nog in.',t:[
  ['09:00–17:00','','Klussen bij Martijn'],
- ['19:00–20:30','ui','Motion in de SaaS (moet erin, zei Jonas)',['Smart Animate tussen de wizardstappen','Stepper en voortgangsbalk groeien mee','Eventueel de mobiele menu-overlay']],
- ['20:30–21:15','ui','Bronnen bij de klantlogo’s invullen (nu staat er “aanvullen”) + moodboard checken: klopt het nog met het eindresultaat (navy, lichtblauw, kaarten met uitsparing)?'],
- ['21:15–23:30','ui','Kruisreview van Kayd verwerken + grote controleronde (AI-werk), per pagina in licht, donker en mobiel',['Foutschermen in dark mode doorlopen','Lettertype: overal Acumin Pro, nergens Inter of een vervangfont','Geen tekst buiten vlakken, geen overlap, witruimte consistent (hero’s, Get in touch, FAQ, CTA, prijskaart, contacttegels)','Teksten: geen “Liese Peeters”, “Value” of “Lorem”, alles Engels, geen tikfouten, bedragen Monthly/Yearly kloppen','Contrast ≥ 4,5:1 op lichtblauw, navy en grijs (ook dark mode), logo’s zichtbaar in licht en donker','Componenten zijn instances (niet detached), desktop en mobiel gebruiken dezelfde','Prototype marketing desktop: nav- en footerlinks, thema-schakelaar, Monthly/Yearly, FAQ’s, hover','Prototype marketing mobiel + dark: menu openen, sluiten, ernaast klikken, menulinks, plan-tabs, niet op een lichte pagina belanden','SaaS-prototype: wizard + foutroute in licht, donker en mobiel','Bronnen: Unsplash-links en fotografennamen kloppen','Elk frame heeft “maker: Maarten”, geen dubbele of oude componenten']],
- ['23:30–00:00','ui','Bijdragentabel (je rijen + wie wat nakeek) + AI-overzicht: wat AI deed, dat je het gecontroleerd hebt en wat je zelf aanpaste']]},
+ ['19:00–21:00','ui','UI controleren, per pagina in licht, donker en mobiel',['Motion en prototype doorklikken: wizard, foutroute, menu','Lettertype: overal Acumin Pro, nergens Inter of een vervangfont','Geen tekst buiten vlakken, geen overlap, witruimte consistent','Teksten: geen “Liese Peeters”, “Value” of “Lorem”, alles Engels, bedragen Monthly/Yearly kloppen','Contrast ≥ 4,5:1, ook in dark mode, logo’s zichtbaar in licht en donker','Componenten zijn instances (niet detached), elk frame “maker: Maarten”']],
+ ['21:00–22:00','','Alles klaarzetten voor morgen: Data vis-ZIP, UX-PDF, PM-groepswerk en UI-bestand'],
+ ['na 22:00','','Vrij']]},
 '2026-12-20':{note:'Alleen inleveren, geen nieuw werk. Deadline vandaag.',t:[
- ['10:00–10:15','dv','Data vis: ZIP uploaden op Blackboard (alles staat al klaar)'],
- ['11:30–12:00','ux','UX PE3 inleveren',['PDF uploaden','Klas en groepsleden vermelden','Figma-links in de opdrachtcomments']],
- ['12:00–12:30','pm','PM-groepswerk inleveren'],
- ['13:30–14:30','ui','UI PE3 inleveren',['Bestand hernoemen naar groepsnr_brandify-v3','PDF exporteren','Deellink testen in een incognitovenster','Inleveren']],
+ ['10:00–11:00','dv','Data vis: ZIP uploaden op Blackboard'],
+ ['10:00–11:00','ux','UX PE3 inleveren',['PDF uploaden','Klas en groepsleden vermelden','Figma-links in de opdrachtcomments']],
+ ['11:00–12:00','pm','PM-groepswerk inleveren'],
+ ['11:00–12:00','ui','UI PE3 inleveren',['Bestand hernoemen naar groepsnr_brandify-v3','PDF exporteren','Deellink testen in een incognitovenster','Inleveren']],
  ['daarna','','Vrij · kerstvakantie']]}
 };
 
@@ -350,7 +338,7 @@ if(!st.mv||typeof st.mv!=='object')st.mv={};
 const range=(a,b)=>{const r=[];for(let d=a;d<=b;d=add(d,1))r.push(d);return r};
 const short=k=>{const d=mk(k);return DN[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]};
 const TASKS=[];
-Object.keys(P).forEach(k=>{(P[k].t||[]).forEach((t,i)=>{if(t)TASKS.push({key:t[4]||'v6|'+k+'|t'+i,orig:k,i,t})})});
+Object.keys(P).forEach(k=>{(P[k].t||[]).forEach((t,i)=>{if(t)TASKS.push({key:t[4]||'v7|'+k+'|t'+i,orig:k,i,t})})});
 Object.keys(st.mv).forEach(key=>{const x=TASKS.find(t=>t.key===key);if(!x||st.mv[key]===x.orig)delete st.mv[key]});
 save();
 const where=x=>st.mv[x.key]||x.orig;
