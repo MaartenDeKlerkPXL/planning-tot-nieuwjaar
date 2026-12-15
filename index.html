@@ -122,7 +122,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
     <li>Voorrang: eerst Data vis en UX afwerken, daarna pas UI. Dinsdag doe je na Data vis UX af tot het klaar is.</li>
     <li>Dinsdag en donderdag zijn Data vis-avonden: dan heeft je teammate training.</li>
     <li>Zondag 20 lever je alleen nog in. Alles moet dus zaterdagavond af zijn.</li>
-    <li>Loopt motion uit? Laat dan eerst de mobiele menu-overlay vallen. Motion in de wizard moet erin.</li>
+    <li>Motion en prototype zijn voor PE4 en staan in je kerstvakantielijst.</li>
     <li>Afgevinkte taken verdwijnen meteen. Wil je ze terugzien, gebruik dan de knop hieronder.</li>
     <li>Niet af? Sleep de taak naar een andere dag. Op je telefoon gebruik je ‘Verplaats naar…’ onder de taak.</li>
    </ol>
@@ -139,7 +139,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
     <summary>Wat er veranderd is (13/12, 16:45)</summary>
     <ul>
      <li>UI al klaar: Pricing en Contact (desktop, mobiel, dark), app shell mobiel, SaaS desktop licht en donker (12 schermen + foutschermen), SaaS mobiel licht en donker, foundations v2, feedback van Jonas, navbar, hover, motion op de marketingsite, prototype marketing, bronnenpagina, fontmodus.</li>
-     <li>UI die nog moet: alleen motion (±4 u, wo 16 en vr 18) en controleren (±2 u, za 19 avond).</li>
+     <li>UI die nog moet: meerdere versies van het design op de playground (wo 16 en vr 18) en controleren (±2 u, za 19 avond).</li>
      <li>Za 19 klussen bij Martijn (09:00–17:00), werken pas vanaf 19:00. Vrijdag 18 is daarom een volle werkavond. UI-opruimen staat op di 15 na 22:00.</li>
      <li>Zondag 20 heeft alleen inlevertaken, met exporteren en nakijken erbij.</li>
      <li>PM-groepswerk: wo 16 en vr 18, elk max. 2 u. UX: afwerken op di 15, alleen inleveren op zo 20. OnStage is gedaan. Alles staat op hele uren.</li>
@@ -272,9 +272,9 @@ const P={
  ['overdag','ui','Kayd vragen: UI-kruisreview + de gedeelde navbar op Home en Functionaliteiten zetten'],
  ['19:00–22:00','dv','Data vis',['Schets van slide 10 + zes snelle standaardgrafieken (vorm A, slides 03–08). Eén foto, in Figma zetten → Claude plaatst ze op p09–10 en p15','Feedback van de lector verwerken in het deck. Notities naar Claude voor rij 2 op p16 (voor/na)','Koppen en annotaties van het deck herschrijven in je eigen woorden (Claude kijkt de cijfers na)','Eindreflectie schrijven: vier assen, scores en je belangrijkste les']],
  ['22:00 → klaar','ux','UX PE3 afwerken tot het klaar is om in te leveren',['Feedback van de les verwerken','Hoofdstuk 6: algemene conclusie, antwoord aan Lieven, MVP en roadmap, wat onzeker blijft','Notities van Kayd verwerken','Open keuzes in de grijze kaders invullen','PDF exporteren en de links nakijken']]]},
-'2026-12-16':{note:'UX nog niet helemaal af? Maak dat eerst af, dan pas motion.',t:[
+'2026-12-16':{note:'UX nog niet helemaal af? Maak dat eerst af, dan pas UI.',t:[
  ['19:00–21:00','pm','Groepswerk (moment 1)'],
- ['21:00–23:00','ui','Motion in de SaaS (deel 1)',['Smart Animate tussen de wizardstappen','Stepper en voortgangsbalk groeien mee']],
+ ['21:00–23:00','ui','Playground: meerdere versies van het design maken (deel 1)'],
  ['na 23:00','','Speling']]},
 '2026-12-17':{note:'Data vis-avond: afwerken en klaarzetten.',t:[
  ['19:00–20:00','dv','Eigen tekenwerk laatste assets: slinger, ecocoin, tegoedbon en ober → Claude wisselt ze om (“Eigen assets” ✓)'],
@@ -284,11 +284,11 @@ const P={
 '2026-12-18':{t:[
  ['19:00–20:00','stage','Logboek invullen + weekverslag'],
  ['20:00–22:00','pm','Groepswerk (moment 2) + klaarzetten om in te leveren'],
- ['22:00–00:00','ui','Motion in de SaaS (deel 2)',['Wat woensdag niet af raakte','De mobiele menu-overlay']],
+ ['22:00–00:00','ui','Playground: meerdere versies van het design maken (deel 2)'],
  ['na 00:00','','Speling']]},
 '2026-12-19':{note:'Overdag klussen bij Martijn. Vanavond alles controleren, morgen lever je alleen nog in.',t:[
  ['09:00–17:00','','Klussen bij Martijn'],
- ['19:00–21:00','ui','UI controleren, per pagina in licht, donker en mobiel',['Motion en prototype doorklikken: wizard, foutroute, menu','Lettertype: overal Acumin Pro, nergens Inter of een vervangfont','Geen tekst buiten vlakken, geen overlap, witruimte consistent','Teksten: geen “Liese Peeters”, “Value” of “Lorem”, alles Engels, bedragen Monthly/Yearly kloppen','Contrast ≥ 4,5:1, ook in dark mode, logo’s zichtbaar in licht en donker','Componenten zijn instances (niet detached), elk frame “maker: Maarten”']],
+ ['19:00–21:00','ui','UI controleren, per pagina in licht, donker en mobiel',['De versies op de playground nakijken: compleet, benoemd, verschillen duidelijk','Lettertype: overal Acumin Pro, nergens Inter of een vervangfont','Geen tekst buiten vlakken, geen overlap, witruimte consistent','Teksten: geen “Liese Peeters”, “Value” of “Lorem”, alles Engels, bedragen Monthly/Yearly kloppen','Contrast ≥ 4,5:1, ook in dark mode, logo’s zichtbaar in licht en donker','Componenten zijn instances (niet detached), elk frame “maker: Maarten”']],
  ['21:00–22:00','','Alles klaarzetten voor morgen: Data vis-ZIP, UX-PDF, PM-groepswerk en UI-bestand'],
  ['na 22:00','','Vrij']]},
 '2026-12-20':{note:'Alleen inleveren, geen nieuw werk. Deadline vandaag.',t:[
@@ -304,7 +304,7 @@ const VAKL=[
  ['Project management studeren','H01–H03 (nog niet gedaan), H04–H05 requirements en processen (BPMN en niveaus van deelprocessen hoef je niet te kennen) en de nieuwe hoofdstukken die er nog bijkomen. Voeg de nieuwe hoofdstukken hieronder toe.'],
  ['Marketing brightnews.online verbeteren',''],
  ['Data visualisation PE4',''],
- ['UI design PE4',''],
+ ['UI design PE4','Motion en prototype van de SaaS (wizard, foutroute, stepper, menu-overlay): dat bleek voor PE4 te zijn'],
  ['UX design PE4','']
 ];
 
