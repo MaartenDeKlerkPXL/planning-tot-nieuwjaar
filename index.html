@@ -118,10 +118,10 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
   <div class="box">
    <h3>Als iets uitloopt</h3>
    <ol>
-    <li>Alles staat op hele uren. Do en vr werk je tot 23:00, za van 10:00 tot 17:00.</li>
+    <li>Alles staat op hele uren. Do 19–23, vr 19–21, za 10–14.</li>
     <li>Loopt UI uit? Laat dan eerst de UI kit v2 (sections als component) vallen. Playground naar de echte pagina’s en mobiel moeten erin.</li>
-    <li>Zaterdagavond ga je naar de verjaardag van je zus. Loopt iets uit, gebruik dan 22:00–23:00 op do en vr.</li>
-    <li>Zondag lever je alleen in: alles moet zaterdag om 17:00 af zijn.</li>
+    <li>Zaterdag ga je naar de verjaardag van je zus. Loopt iets uit, dan heb je vrijdag na 21:00 en zaterdag na 14:00 nog ruimte.</li>
+    <li>Zondag lever je alleen in: alles moet zaterdag om 14:00 af zijn.</li>
     <li>Afgevinkte taken verdwijnen meteen. Wil je ze terugzien, gebruik dan de knop hieronder.</li>
     <li>Niet af? Sleep de taak naar een andere dag. Op je telefoon gebruik je ‘Verplaats naar…’ onder de taak.</li>
    </ol>
@@ -138,9 +138,9 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
     <summary>Wat er veranderd is (16/12)</summary>
     <ul>
      <li>Data vis: vrijdag zelf tekenen en de eindreflectie. Zondag exportcheck, export, Figma-link en ZIP.</li>
-     <li>UX: alles in één blok van 2 u op zaterdagochtend, plus één extra naar keuze.</li>
+     <li>UX: alles in één blok van 2 u op donderdagavond, plus één extra naar keuze. Stage doe je vrijdag overdag.</li>
      <li>PM: scores met de groep op vrijdag overdag, Domus Medica-URL op zaterdag, Excel als bijlage bij het inleveren. De jury van 3 januari staat in je kerstvakantielijst.</li>
-     <li>UI: playground naar de echte pagina’s en mobiel op donderdag. Kit v2, opruimen en de rest van de oplevering op zaterdagmiddag.</li>
+     <li>UI: playground naar de echte pagina’s, mobiel en dark mode op donderdag (2 u). Kit v2, opruimen en de rest van de oplevering zaterdagochtend.</li>
     </ul>
    </details>
   </div>
@@ -263,27 +263,25 @@ const H3=['Wanneer is een project succesvol opgeleverd? (mandaat, scope creep)',
 
 const S=['na 23:00','','Speling'];
 const P={
-'2026-12-17':{note:'Data vis heeft vandaag niets, dus het is een solo UI-avond (geen teamwerk nodig).',t:[
+'2026-12-17':{note:'Data vis heeft vandaag niets: UI en UX, allebei werk dat je alleen doet.',t:[
  ['overdag','pm','Lector vragen of de projectwijziging (9.2) een zelfgekozen voorbeeld mag zijn'],
  ['overdag','ux','Kayd vragen om na te lezen: staan zijn notities van P13 volledig in 5.3?'],
  ['overdag','ux','Team: de volgorde in 6.2 bevestigen'],
  ['overdag','ui','Met de groep bespreken: gaan hun pagina’s mee in de nieuwe stijl (uitsparingen, navbar, CTA) of accepteren jullie bewust verschillen?'],
- ['19:00–21:00','ui','Playground omzetten naar de echte pagina’s (het belangrijkste)',['Definitieve varianten kiezen: contact-hero met of zonder vlak, en welke CTA','De echte Pricing-pagina op Pages — Marketing vervangen','De echte Contact-pagina vervangen','Contactvragen in de FAQ van Contact, in plaats van de pricing-vragen']],
- ['21:00–23:00','ui','Het design omzetten naar mobiel (nieuwe Pricing en Contact)'],
+ ['19:00–21:00','ui','Playground naar de echte pagina’s + mobiel + dark mode (het belangrijkste)',['Definitieve varianten kiezen: contact-hero met of zonder vlak, en welke CTA','De echte Pricing-pagina op Pages — Marketing vervangen','De echte Contact-pagina vervangen','Contactvragen in de FAQ van Contact, in plaats van de pricing-vragen','Omzetten naar mobiel','Alle pagina’s ook in dark mode']],
+ ['21:00–23:00','ux','UX PE3 afwerken',['Lege pagina’s samenvoegen: 3.4 naar 3.3, 5.5 naar 5.6 (2.4 blijft)','Links “met tips” bij sandbox 4: houden of weghalen','Figma op “Anyone with the link can view” zetten + links testen in een privévenster','Volgorde van de pagina’s nakijken (5.6 en 2.4 staan achteraan in de lagen)','Nalezing van Kayd verwerken','Eén extra kiezen, bv. bij elk aangepast scherm de bevinding noteren, of Lieven een korte herinnering sturen']],
  ['na 23:00','','Speling']]},
 '2026-12-18':{t:[
  ['overdag','pm','Met de groep de scores overlopen (±1 u) en aanpassen in het Excel-bestand én in tabel 8.2'],
- ['19:00–20:00','stage','Logboek invullen + weekverslag'],
- ['20:00–22:00','dv','Zelf tekenen: de tram, de wagons, het huisje, het vat en de slinger'],
- ['22:00–23:00','dv','Eindreflectie schrijven, met wat je met de feedback deed'],
- ['na 23:00','','Speling']]},
-'2026-12-19':{note:'Geen klussen meer. ±6 u werk: begin om 10:00, dan ben je rond 17:00 klaar en is de avond vrij voor je zus.',t:[
- ['10:00–12:00','ux','UX PE3 afwerken',['Lege pagina’s samenvoegen: 3.4 naar 3.3, 5.5 naar 5.6 (2.4 blijft)','Links “met tips” bij sandbox 4: houden of weghalen','Figma op “Anyone with the link can view” zetten + links testen in een privévenster','Volgorde van de pagina’s nakijken (5.6 en 2.4 staan achteraan in de lagen)','Nalezing van Kayd verwerken','Eén extra kiezen, bv. bij elk aangepast scherm de bevinding noteren, of Lieven een korte herinnering sturen']],
- ['12:00–13:00','','Pauze'],
- ['13:00–14:00','ui','UI kit v2 + dark mode',['Gekozen sections als component op “Marketing — Sections”','Dark mode checken: witte varianten, kaarten met uitsparing, logo-blok']],
- ['14:00–15:00','ui','UI opruimen',['Playground: oude labelteksten en dubbele frames weg','“Flow 1” weg op Pages — SaaS en Pages — Marketing','Dubbele S1-frames in de UI kit: tegen Claude zeggen dat ze weg mogen','UI kit opschonen']],
- ['15:00–17:00','ui','Rest van de UI-oplevering + teksten nalezen',['Document 2.5 nalezen + banner weg','Bijdragentabel','AI-overzicht','Logobronnen en moodboard','De pagina’s van Kayd checken','PM: URL van Domus Medica in de bronnen','Teksten nalezen: bento-tags, “Your brand next?”, “Five small businesses…”, “Type your name. See your brand.”, “It takes about 20 minutes”']],
- ['vanaf 17:00','','Vrij · verjaardag van je zus']]},
+ ['overdag','stage','Logboek invullen + weekverslag (tijdens je stage-uren, vóór 19:00)'],
+ ['19:00–20:00','dv','Zelf tekenen: de tram, de wagons, het huisje, het vat en de slinger'],
+ ['20:00–21:00','dv','Eindreflectie schrijven, met wat je met de feedback deed'],
+ ['na 21:00','','Vrij']]},
+'2026-12-19':{note:'±4 u werk: begin om 10:00, dan ben je rond 14:00 klaar en de rest van de dag vrij voor je zus.',t:[
+ ['10:00–11:00','ui','UI kit v2 + dark mode',['Gekozen sections als component op “Marketing — Sections”','Dark mode checken: witte varianten, kaarten met uitsparing, logo-blok']],
+ ['11:00–12:00','ui','UI opruimen',['Playground: oude labelteksten en dubbele frames weg','“Flow 1” weg op Pages — SaaS en Pages — Marketing','Dubbele S1-frames in de UI kit: tegen Claude zeggen dat ze weg mogen','UI kit opschonen']],
+ ['12:00–14:00','ui','Rest van de UI-oplevering + teksten nalezen',['Document 2.5 nalezen + banner weg','Bijdragentabel','AI-overzicht','Logobronnen en moodboard','De pagina’s van Kayd checken','PM: URL van Domus Medica in de bronnen','Teksten nalezen: bento-tags, “Your brand next?”, “Five small businesses…”, “Type your name. See your brand.”, “It takes about 20 minutes”']],
+ ['vanaf 14:00','','Vrij · verjaardag van je zus']]},
 '2026-12-20':{note:'Alleen inleveren, geen nieuw werk. Deadline vandaag.',t:[
  ['10:00–11:00','dv','Data vis inleveren',['Tegen Claude “exportcheck” zeggen','PDF’s exporteren','Figma-link delen','ZIP maken en uploaden op Blackboard']],
  ['11:00–12:00','ux','UX PE3 inleveren',['PDF exporteren en de links in de PDF testen','ZIP: Klas_Achternamen_PE3.zip','Uploaden, klas en groepsleden vermelden','Figma-links in de opdrachtcomments']],
