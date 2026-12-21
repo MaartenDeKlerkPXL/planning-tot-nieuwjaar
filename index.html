@@ -59,7 +59,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
   <div class="top">
    <div>
     <h1>Planning tot nieuwjaar</h1>
-    <p class="lede">Kerstvakantie, 21 december t/m 3 januari. Deze week zoveel mogelijk werk, eerste kerstdag en het weekend vrij. Op 28 december verdeel je de rest opnieuw.</p>
+    <p class="lede">Kerstvakantie, 21 december t/m 3 januari, met de PM-jury op 4 januari. Deze week zoveel mogelijk werk, eerste kerstdag en het weekend vrij. Op 28 december verdeel je de rest opnieuw.</p>
     <div class="tools">
      <button class="btn" id="goToday">Naar vandaag</button>
      <button class="btn ghost" id="goVak">Stappenplan</button>
@@ -81,7 +81,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
 .tot{display:flex;flex-wrap:wrap;gap:22px}
 .tot div{font-size:14px;color:var(--mute)}
 .tot b{display:block;font-size:28px;font-weight:800;color:var(--ink);line-height:1.1;white-space:nowrap}
-.grid{display:grid;grid-template-columns:7.5em repeat(14,minmax(14px,1fr));gap:3px;min-width:560px;align-items:center}
+.grid{display:grid;grid-template-columns:7.5em repeat(15,minmax(14px,1fr));gap:3px;min-width:560px;align-items:center}
 .grid .rl{font-size:14px;color:var(--mute);white-space:nowrap}
 .grid .c{height:24px;border-radius:4px;background:var(--cell)}
 .grid .c.na{background:transparent;border:1px dashed var(--line)}
@@ -172,7 +172,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
  <div class="days" id="days1"></div>
 </div></section>
 <section class="band week" id="w2" style="padding-top:0"><div class="wrap">
- <h2>Volgende week · 28 december – 3 januari</h2>
+ <h2>Volgende week · 28 december – 4 januari</h2>
  <p class="wsub">Eerste poging. Op maandag 28 verdeel je dit opnieuw.</p>
  <div class="days" id="days2"></div>
 </div></section>
@@ -232,7 +232,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
    <h3>Als iets uitloopt</h3>
    <ul>
     <li>Voorrang: UX, dan Data vis, dan UI.</li>
-    <li>De planning van 28 december tot 3 januari is een eerste poging. Op 28 december verdeel je opnieuw.</li>
+    <li>De planning van 28 december tot 4 januari is een eerste poging. Op 28 december verdeel je opnieuw.</li>
     <li>Sleep een taak naar een andere dag. Op je telefoon gebruik je ‘Verplaats naar…’ onder de taak.</li>
    </ul>
   </div>
@@ -257,12 +257,12 @@ const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const DN=['zo','ma','di','wo','do','vr','za'];
 const DAY=['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'];
 const MON=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
-const START=mk('2026-12-21'),HAB0=mk('2026-12-07'),VAK=mk('2026-12-21'),END=mk('2027-01-03');
+const START=mk('2026-12-21'),HAB0=mk('2026-12-07'),VAK=mk('2026-12-21'),END=mk('2027-01-04');
 const PU0=mk('2026-12-22');
 const GEENPM=['2026-12-21','2026-12-25','2026-12-26','2026-12-27','2026-12-31','2027-01-01'];
 const pmDag=d=>!GEENPM.includes(ds(d));
 const push=d=>{const n=Math.round((d-PU0)/864e5);return n<0?0:20+2*Math.floor(n/2)};
-const schoolDay=d=>d<VAK&&d.getDay()>0&&d.getDay()<6;
+const schoolDay=d=>(d<VAK||d>mk('2027-01-03'))&&d.getDay()>0&&d.getDay()<6;
 const WL=d=>schoolDay(d)?['voor de pauze','in de pauze','na de pauze','voor de avond']:['ochtend','middag','namiddag','avond'];
 
 const P={
@@ -279,7 +279,7 @@ const P={
  ['19:00–22:00','ux','Testplan maken',['Facts, assumptions en unknowns bijwerken met de feedback op PE1 en PE2, de sandboxes en de nieuwe klantvraag','De belangrijkste aannames en open vragen markeren','Per testtaak: wat onderzoek je en waarop vraag je door?','Testpersonen uit de doelgroep vragen voor di 29: 3 bij een duo, 4 bij een trio, geen klasgenoten'],'ux2']]},
 '2026-12-24':{t:[
  ['ochtend','plan','Claude-reset inzetten, als dat nog niet gebeurd is (kan tot de 25e)',null,'reset'],
- ['09:00–11:00','ui','Prototype van de SaaS afmaken',['Foutroute: S2-E linken','Wizard S1–S8 controleren in licht desktop','Dark desktop','Mobiel, licht en donker'],'ui1'],
+ ['09:00–11:00','ui','Prototype van de SaaS afmaken',['Is de UI-opdracht binnen? Lees die dan eerst','Foutroute: S2-E linken','Wizard S1–S8 controleren in licht desktop','Dark desktop','Mobiel, licht en donker'],'ui1'],
  ['11:00–13:00','ui','Motion in de SaaS',['Smart Animate tussen de wizardstappen','Stepper en voortgangsbalk groeien mee','Mobiele menu-overlay'],'ui2'],
  ['15:00–21:00','','Werken']]},
 '2026-12-25':{off:'Kerst met familie'},
@@ -306,10 +306,13 @@ const P={
 '2027-01-02':{t:[
  ['10:00–12:00','dv','Site testen en opnemen',['Testen op een ander toestel','Schermopname (.mp4) van een volledige rit'],'dv7'],
  ['13:00–16:00','ux','Overzichts-PDF maken',['PE1, PE2 en PE3: linken of hergebruiken, niet opnieuw maken','Links naar de drie versies van het prototype, de borden en de opnames','Eén kort voorbeeld van AI-gebruik en wat jullie zelf controleerden','Alle links testen in een privévenster'],'ux6'],
- ['16:00–18:00','pm','PM-jury voorbereiden (datum nog nakijken)',['8.7','De keuze tussen hybride werken en de risicoaanpak'],'jury']]},
-'2027-01-03':{t:[
+ ['16:00–18:00','pm','PM-jury: de ingediende PDF begrijpen (±15 pagina’s)',['Alles rustig lezen','Per hoofdstuk in één zin opschrijven wat er staat en waarom','Noteren wat je nog niet snapt en dat aan Claude vragen'],'jury']]},
+'2027-01-03':{note:'Morgen is de PM-jury.',t:[
+ ['10:00–12:00','pm','PM-jury: oefenen',['Het document uitleggen in je eigen woorden, zonder te kijken','Vragen oefenen met Claude, vooral 8.7 en hybride werken tegenover de risicoaanpak'],'jury2'],
  ['13:00–15:00','ux','Casepresentatie en ZIP klaarzetten',['Aparte PDF: begin, pivot, testmoment, advies','Link naar het prototype in de slides','Opnames comprimeren','ZIP: Klasnaam_Naam_Voornaam','Checklist van de opdracht aflopen'],'ux7'],
- ['15:00–18:00','dv','Dossiers en ZIP klaarzetten',['Vormgeving van het datadossier aanpassen','Eindreflectie: per as een score, een sterk punt en een verbeterpunt','Map 03: link, bronbestand en .mp4','ZIP: DeKlerk_Maarten_DataVis_PE4.zip'],'dv8']]}
+ ['15:00–18:00','dv','Dossiers en ZIP klaarzetten',['Vormgeving van het datadossier aanpassen','Eindreflectie: per as een score, een sterk punt en een verbeterpunt','Map 03: link, bronbestand en .mp4','ZIP: DeKlerk_Maarten_DataVis_PE4.zip'],'dv8']]},
+'2027-01-04':{t:[
+ ['uur volgt','pm','PM-jury',null,'juryd']]}
 };
 
 // [titel, extra regel, stappen: [tekst, taken] of [tekst, null, datumtekst, sleutel]]
@@ -336,6 +339,7 @@ const EV=[
  ['Kerstmis','2026-12-25T00:00',1],
  ['Oudejaarsavond','2026-12-31T20:00',1],
  ['Nieuwjaar','2027-01-01T00:00',1],
+ ['PM-jury','2027-01-04T09:00',0],
  ['UX PE4 + Data vis PE4','2027-01-17T23:59',0],
  ['Portfolio','2027-01-24T23:59',0]
 ];
