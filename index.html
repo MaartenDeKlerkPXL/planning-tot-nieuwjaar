@@ -59,7 +59,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
   <div class="top">
    <div>
     <h1>Planning tot nieuwjaar</h1>
-    <p class="lede">Kerstvakantie, 21 december t/m 3 januari, met de PM-jury op 4 januari. Deze week zoveel mogelijk werk, eerste kerstdag en het weekend vrij. Op 28 december verdeel je de rest opnieuw.</p>
+    <p class="lede">Kerstvakantie, 22 december t/m 3 januari, met de PM-jury op 4 januari. Deze week zoveel mogelijk werk, eerste kerstdag en het weekend vrij. Op 28 december verdeel je de rest opnieuw.</p>
     <div class="tools">
      <button class="btn" id="goToday">Naar vandaag</button>
      <button class="btn ghost" id="goVak">Stappenplan</button>
@@ -81,7 +81,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
 .tot{display:flex;flex-wrap:wrap;gap:22px}
 .tot div{font-size:14px;color:var(--mute)}
 .tot b{display:block;font-size:28px;font-weight:800;color:var(--ink);line-height:1.1;white-space:nowrap}
-.grid{display:grid;grid-template-columns:7.5em repeat(15,minmax(14px,1fr));gap:3px;min-width:560px;align-items:center}
+.grid{display:grid;grid-template-columns:7.5em repeat(14,minmax(14px,1fr));gap:3px;min-width:560px;align-items:center}
 .grid .rl{font-size:14px;color:var(--mute);white-space:nowrap}
 .grid .c{height:24px;border-radius:4px;background:var(--cell)}
 .grid .c.na{background:transparent;border:1px dashed var(--line)}
@@ -166,8 +166,8 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
 @media(max-width:420px){.tasks>li{grid-template-columns:minmax(0,1fr)}.tm{min-width:0}}
 </style>
 <section class="band week" id="w1"><div class="wrap">
- <h2>Deze week · 21 – 27 december</h2>
- <p class="wsub">Klaar voor kerst: het UX-idee met testplan, de concepten van Data vis en het UI-prototype.</p>
+ <h2>Deze week · 22 – 27 december</h2>
+ <p class="wsub">Klaar voor kerst: het UX-idee met testplan en het eerste deel van je Data vis-website.</p>
  <div class="btns wbt"><button class="btn small" id="toggleDone" type="button"></button><button class="btn small" id="resetMv" type="button" hidden></button></div>
  <div class="days" id="days1"></div>
 </div></section>
@@ -257,7 +257,7 @@ const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const DN=['zo','ma','di','wo','do','vr','za'];
 const DAY=['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'];
 const MON=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
-const START=mk('2026-12-21'),HAB0=mk('2026-12-07'),VAK=mk('2026-12-21'),END=mk('2027-01-04');
+const START=mk('2026-12-22'),HAB0=mk('2026-12-07'),VAK=mk('2026-12-21'),END=mk('2027-01-04');
 const PU0=mk('2026-12-22');
 const GEENPM=['2026-12-21','2026-12-25','2026-12-26','2026-12-27','2026-12-31','2027-01-01'];
 const pmDag=d=>!GEENPM.includes(ds(d));
@@ -266,21 +266,14 @@ const schoolDay=d=>(d<VAK||d>mk('2027-01-03'))&&d.getDay()>0&&d.getDay()<6;
 const WL=d=>schoolDay(d)?['voor de pauze','in de pauze','na de pauze','voor de avond']:['ochtend','middag','namiddag','avond'];
 
 const P={
-'2026-12-21':{t:[['vanavond','','Vrij · morgen begin je']]},
-'2026-12-22':{note:'Volle dag, ±9 uur werk.',t:[
+'2026-12-22':{note:'Data vis: de concepten, wireframes, het moodboard en het Figma-ontwerp zijn klaar.',t:[
  ['10:00–11:00','stage','Logboek invullen + weekverslag',null,'stage-log'],
- ['11:00–13:00','dv','Drie conceptschetsen van je startscherm',['Rally, BrightNews en Claude/AI: ruw en met de hand','Bij elke schets de naamtest','Eén richting kiezen'],'dv1'],
- ['14:00–16:00','ux','Idee uitwerken: duidelijke afspraken zonder chat of mail',['Oplijsten wat gebruikers nu via chat en mail regelen','Per punt een oplossing in de app: dag, uur, plaats, taak, te laat, annuleren','Samen één idee kiezen en schetsen'],'ux1'],
- ['16:00–18:00','dv','Wireframes: de start, de kaart en twee proeven',['Met de route die je lezer volgt'],'dv2'],
- ['19:00–21:00','dv','Moodboard en visuele identiteit',['5 à 10 referenties kiezen uit de 10 kandidaten, één zin per referentie','Kleuren met codes, één accentkleur','Lettertypes in drie niveaus, beeldtaal, raster en beweging (0,3 tot 1,5 s)','Bij elke keuze een korte motivatie'],'dv3'],
- ['na 21:00','','Vrij']]},
+ ['14:00–16:00','ux','Idee uitwerken: duidelijke afspraken zonder chat of mail',['Oplijsten wat gebruikers nu via chat en mail regelen','Per punt een oplossing in de app: dag, uur, plaats, taak, te laat, annuleren','Samen één idee kiezen en schetsen'],'ux1']]},
 '2026-12-23':{note:'Vanavond is het UX-plan klaar, dus vóór donderdag.',t:[
  ['overdag','','Klussen bij Martijn'],
  ['19:00–22:00','ux','Testplan maken',['Facts, assumptions en unknowns bijwerken met de feedback op PE1 en PE2, de sandboxes en de nieuwe klantvraag','De belangrijkste aannames en open vragen markeren','Per testtaak: wat onderzoek je en waarop vraag je door?','Testpersonen uit de doelgroep vragen voor di 29: 3 bij een duo, 4 bij een trio, geen klasgenoten'],'ux2']]},
-'2026-12-24':{t:[
- ['ochtend','plan','Claude-reset inzetten, als dat nog niet gebeurd is (kan tot de 25e)',null,'reset'],
- ['09:00–11:00','ui','Prototype van de SaaS afmaken',['Is de UI-opdracht binnen? Lees die dan eerst','Foutroute: S2-E linken','Wizard S1–S8 controleren in licht desktop','Dark desktop','Mobiel, licht en donker'],'ui1'],
- ['11:00–13:00','ui','Motion in de SaaS',['Smart Animate tussen de wizardstappen','Stepper en voortgangsbalk groeien mee','Mobiele menu-overlay'],'ui2'],
+'2026-12-24':{note:'Zet hier je Claude-reset in: die kan tot de 25e en bouwen kost het meest.',t:[
+ ['09:00–13:00','dv','Website bouwen (deel 1)',['Claude-reset inzetten','De JSON-bestanden inladen','De start, de kaart, de vijf proeven en de finish'],'dv6a'],
  ['15:00–21:00','','Werken']]},
 '2026-12-25':{off:'Kerst met familie'},
 '2026-12-26':{off:'Bij opa en oma'},
@@ -288,31 +281,34 @@ const P={
 '2026-12-28':{t:[
  ['10:00–11:00','plan','Weekplanning maken: wat hieronder staat opnieuw verdelen',null,'weekplan'],
  ['11:00–14:00','ux','Testversie van het prototype',['De versie van vóór de pivot bewaren, met een eigen link','De kerntaak klikbaar maken met de nieuwe oplossing (wireframes volstaan)'],'ux3'],
- ['15:00–18:00','dv','Eigen assets tekenen',['Het wedstrijdbord','De bochtsymbolen (U-turn tot 6)','De rallykaart','De intercomhelm','Alles in je bronbestand zetten'],'dv4'],
- ['19:00–20:00','ui','Prototype en motion controleren',null,'ui3'],
+ ['15:00–18:00','dv','Jouw tekeningen maken en erin zetten',['Het wedstrijdbord','De bochtsymbolen (U-turn tot 6)','De rallykaart','De intercomhelm'],'dv4'],
+ ['19:00–20:00','ui','UI-opdracht lezen en in stappen verdelen',['Nog niet binnen? Schuif dit door'],'ui0'],
  ['na 20:00','','Vrij']]},
 '2026-12-29':{t:[
  ['10:00–13:00','ux','Testen met de doelgroep',['Vooraf toestemming vragen voor de opname en het delen met de lectoren','Elke student neemt minstens één test zelf af, met opname','Datum, tester en waarom de persoon tot de doelgroep behoort noteren','Gedrag en citaten apart houden van je interpretatie','Begin- en eindtijd van één doorvraagfragment noteren'],'ux4'],
- ['14:00–18:00','dv','Ontwerp in Figma, 1440 × 900 (deel 1)',['De start en de kaart','Proef 1 en 2, met de echte cijfers uit je Excel'],'dv5a'],
- ['19:00–21:00','dv','Ontwerp in Figma (deel 2)',['Proef 3, 4 en 5','De finish'],'dv5b'],
+ ['14:00–18:00','dv','Website bouwen (deel 2): wat Figma niet toont',['De filters','De naalden','Het wiel','Van elke interactie zelf kunnen uitleggen hoe ze werkt'],'dv6b'],
+ ['19:00–21:00','dv','Alle teksten overlopen',['De rode stukken','Je AI-vermelding'],'dvtekst'],
  ['na 21:00','','Vrij']]},
-'2026-12-30':{t:[
+'2026-12-30':{note:'De UI-blokken gelden alleen als de opdracht binnen is. Anders is dit speling.',t:[
  ['10:00–13:00','ux','Analyse en herwerking',['Wat zag je bij meerdere testpersonen? Wat klopt en wat blijft onzeker?','3 tot 5 ontwerpkeuzes, elk met een observatie','Minstens één wijziging klikbaar maken, met voor en na naast elkaar','MVP: wat krijgt voorrang en wat kan wachten?'],'ux5'],
- ['14:00–18:00','dv','Site bouwen met Claude (deel 1)',['De JSON-bestanden inladen','De start, de kaart en de proeven'],'dv6a'],
- ['19:00–21:00','dv','Site bouwen (deel 2)',['Filteren, inzoomen en door de tijd gaan','Van elke interactie zelf kunnen uitleggen hoe ze werkt'],'dv6b'],
- ['na 21:00','','Vrij']]},
+ ['14:00–16:00','ui','Prototype van de SaaS afmaken',['Foutroute: S2-E linken','Wizard S1–S8 controleren in licht desktop','Dark desktop','Mobiel, licht en donker'],'ui1'],
+ ['16:00–18:00','ui','Motion in de SaaS',['Smart Animate tussen de wizardstappen','Stepper en voortgangsbalk groeien mee','Mobiele menu-overlay'],'ui2'],
+ ['na 18:00','','Vrij']]},
 '2026-12-31':{off:'Vrij'},
 '2027-01-01':{off:'Vrij'},
 '2027-01-02':{t:[
- ['10:00–12:00','dv','Site testen en opnemen',['Testen op een ander toestel','Schermopname (.mp4) van een volledige rit'],'dv7'],
+ ['10:00–12:00','dv','Website testen',['Contrast','Grijswaarden','Tekstgrootte','Links','Op een ander toestel dan het jouwe'],'dv7'],
  ['13:00–16:00','ux','Overzichts-PDF maken',['PE1, PE2 en PE3: linken of hergebruiken, niet opnieuw maken','Links naar de drie versies van het prototype, de borden en de opnames','Eén kort voorbeeld van AI-gebruik en wat jullie zelf controleerden','Alle links testen in een privévenster'],'ux6'],
  ['16:00–18:00','pm','PM-jury: de ingediende PDF begrijpen (±15 pagina’s)',['Alles rustig lezen','Per hoofdstuk in één zin opschrijven wat er staat en waarom','Noteren wat je nog niet snapt en dat aan Claude vragen'],'jury']]},
 '2027-01-03':{note:'Morgen is de PM-jury.',t:[
  ['10:00–12:00','pm','PM-jury: oefenen',['Het document uitleggen in je eigen woorden, zonder te kijken','Vragen oefenen met Claude, vooral 8.7 en hybride werken tegenover de risicoaanpak'],'jury2'],
  ['13:00–15:00','ux','Casepresentatie en ZIP klaarzetten',['Aparte PDF: begin, pivot, testmoment, advies','Link naar het prototype in de slides','Opnames comprimeren','ZIP: Klasnaam_Naam_Voornaam','Checklist van de opdracht aflopen'],'ux7'],
- ['15:00–18:00','dv','Dossiers en ZIP klaarzetten',['Vormgeving van het datadossier aanpassen','Eindreflectie: per as een score, een sterk punt en een verbeterpunt','Map 03: link, bronbestand en .mp4','ZIP: DeKlerk_Maarten_DataVis_PE4.zip'],'dv8']]},
+ ['15:00–16:00','dv','Feedback vragen op je ontwerp en je site',null,'dvfb'],
+ ['16:00–18:00','dv','Eindreflectie schrijven, in je eigen woorden',['Per as een score, een sterk punt en een verbeterpunt','Je belangrijkste les','De feedback vul je daarna nog aan'],'dvrefl']]},
 '2027-01-04':{t:[
- ['uur volgt','pm','PM-jury',null,'juryd']]}
+ ['uur volgt','pm','PM-jury',null,'juryd'],
+ ['19:00–21:00','dv','Feedback verwerken op pagina 13 en in je eindreflectie',null,'dvfbv'],
+ ['21:00–22:00','dv','Filmpje opnemen: een volledige rit door je site (.mp4)',null,'dvfilm']]}
 };
 
 // [titel, extra regel, stappen: [tekst, taken] of [tekst, null, datumtekst, sleutel]]
@@ -320,11 +316,10 @@ const PLAN=[
  ['UX PE4','Inleveren uiterlijk zo 17 januari, 23:59. Dossier 50 punten, mondeling 25.',[
   ['Idee: afspraken zonder chat of mail',['ux1']],['Testplan en testpersonen',['ux2']],['Testversie van het prototype',['ux3']],['Testen met de doelgroep',['ux4']],['Analyse en herwerking',['ux5']],['Overzichts-PDF',['ux6']],['Casepresentatie en ZIP',['ux7']],
   ['Inleveren op Blackboard (één groepslid)',null,'uiterlijk 17 jan','ux8'],['Mondeling oefenen: 10 min case en demo, 5 min vragen',null,'na de vakantie','ux9']]],
- ['Data vis PE4','Inleveren uiterlijk zo 17 januari. Doel: 25/25.',[
-  ['Drie conceptschetsen',['dv1']],['Wireframes',['dv2']],['Moodboard en visuele identiteit',['dv3']],['Eigen assets tekenen',['dv4']],['Ontwerp in Figma',['dv5a','dv5b']],
-  ['Feedback vragen en noteren wat je ermee doet',null,'bij het feedbackmoment','dv9'],
-  ['Site bouwen',['dv6a','dv6b']],['Testen en opnemen',['dv7']],['Dossiers en ZIP',['dv8']],['Inleveren',null,'uiterlijk 17 jan','dv10'],['Mondeling: site live op je laptop',null,'na de vakantie','dv11']]],
- ['UI PE4','De opdracht is nog niet binnen. Prototype en motion zijn een voorschot op wat de docent al vertelde.',[['Prototype',['ui1']],['Motion',['ui2']],['Prototype en motion controleren',['ui3']],['Opdracht nalezen en aanvullen wat nog ontbreekt',null,'als de opdracht er is','ui5'],['Inleveren',null,'datum volgt','ui4']]]
+ ['Data vis PE4','Inleveren vóór zo 17 januari. Doel: 25/25.',[
+  ['Website bouwen',['dv6a','dv6b']],['Jouw tekeningen erin zetten',['dv4']],['Alle teksten overlopen',['dvtekst']],['Website testen',['dv7']],['Feedback vragen',['dvfb']],['Eindreflectie schrijven',['dvrefl']],['Feedback verwerken op pagina 13',['dvfbv']],['Filmpje opnemen',['dvfilm']],
+  ['PDF’s maken en ZIP inleveren: DeKlerk_Maarten_DataVis_PE4.zip',null,'vóór 17 jan','dv10'],['Mondeling: site live op je laptop',null,'na de vakantie','dv11']]],
+ ['UI PE4','De opdracht komt waarschijnlijk op ma 28 december. Tot dan hoef je niets te doen.',[['Opdracht lezen en in stappen verdelen',['ui0']],['Prototype',['ui1']],['Motion',['ui2']],['Aanvullen wat de opdracht nog vraagt',null,'na de opdracht','ui5'],['Inleveren',null,'datum volgt','ui4']]]
 ];
 
 const VAKL=[
