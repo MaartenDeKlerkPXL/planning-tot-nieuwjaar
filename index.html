@@ -167,7 +167,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
 </style>
 <section class="band week" id="w1"><div class="wrap">
  <h2>Deze week · 22 – 27 december</h2>
- <p class="wsub">Klaar voor kerst: het UX-idee met testplan en het eerste deel van je Data vis-website.</p>
+ <p class="wsub">Klaar voor kerst: het UX-idee met testplan, je tekeningen en de teksten van Data vis.</p>
  <div class="btns wbt"><button class="btn small" id="toggleDone" type="button"></button><button class="btn small" id="resetMv" type="button" hidden></button></div>
  <div class="days" id="days1"></div>
 </div></section>
@@ -189,8 +189,6 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
 .sc li input{margin-top:2px}
 .sc li em{font-style:normal;font-size:14px;color:var(--mute);white-space:nowrap;padding-top:1px}
 .sc li.ok label>span{text-decoration:line-through;color:var(--mute)}
-.chap{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}
-.chap .pill{padding:0 10px}
 @media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band vak" id="plan"><div class="wrap">
@@ -231,7 +229,8 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine);margin:0;fl
   <div class="box">
    <h3>Als iets uitloopt</h3>
    <ul>
-    <li>Voorrang: UX, dan Data vis, dan UI.</li>
+    <li>Voorrang: UX en PM, dan Data vis, dan UI.</li>
+    <li>Wordt het te veel? Schuif dan de laatste stappen van Data vis (filmpje, eindreflectie, ZIP) door. Die moeten pas vóór 17 januari klaar zijn.</li>
     <li>De planning van 28 december tot 4 januari is een eerste poging. Op 28 december verdeel je opnieuw.</li>
     <li>Sleep een taak naar een andere dag. Op je telefoon gebruik je ‘Verplaats naar…’ onder de taak.</li>
    </ul>
@@ -259,67 +258,73 @@ const DAY=['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterd
 const MON=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
 const START=mk('2026-12-22'),HAB0=mk('2026-12-07'),VAK=mk('2026-12-21'),END=mk('2027-01-04');
 const PU0=mk('2026-12-22');
-const GEENPM=['2026-12-21','2026-12-25','2026-12-26','2026-12-27','2026-12-31','2027-01-01'];
-const pmDag=d=>!GEENPM.includes(ds(d));
 const push=d=>{const n=Math.round((d-PU0)/864e5);return n<0?0:20+2*Math.floor(n/2)};
 const schoolDay=d=>(d<VAK||d>mk('2027-01-03'))&&d.getDay()>0&&d.getDay()<6;
 const WL=d=>schoolDay(d)?['voor de pauze','in de pauze','na de pauze','voor de avond']:['ochtend','middag','namiddag','avond'];
 
 const P={
-'2026-12-22':{note:'Data vis: de concepten, wireframes, het moodboard en het Figma-ontwerp zijn klaar.',t:[
- ['10:00–11:00','stage','Logboek invullen + weekverslag',null,'stage-log'],
- ['14:00–16:00','ux','Idee uitwerken: duidelijke afspraken zonder chat of mail',['Oplijsten wat gebruikers nu via chat en mail regelen','Per punt een oplossing in de app: dag, uur, plaats, taak, te laat, annuleren','Samen één idee kiezen en schetsen'],'ux1']]},
+'2026-12-22':{t:[
+ ['10:00–11:00','stage','Logboek invullen + weekverslag',null,'stage-log']]},
 '2026-12-23':{note:'Vanavond is het UX-plan klaar, dus vóór donderdag.',t:[
  ['overdag','','Klussen bij Martijn'],
- ['19:00–22:00','ux','Testplan maken',['Facts, assumptions en unknowns bijwerken met de feedback op PE1 en PE2, de sandboxes en de nieuwe klantvraag','De belangrijkste aannames en open vragen markeren','Per testtaak: wat onderzoek je en waarop vraag je door?','Testpersonen uit de doelgroep vragen voor di 29: 3 bij een duo, 4 bij een trio, geen klasgenoten'],'ux2']]},
-'2026-12-24':{note:'Zet hier je Claude-reset in: die kan tot de 25e en bouwen kost het meest.',t:[
- ['09:00–13:00','dv','Website bouwen (deel 1)',['Claude-reset inzetten','De JSON-bestanden inladen','De start, de kaart, de vijf proeven en de finish'],'dv6a'],
+ ['18:00–19:00','pm','Studeren: H1 en H2',null,'pm1'],
+ ['19:00–21:00','ux','Idee uitwerken en testplan maken, in één keer',['Oplijsten wat gebruikers nu via chat en mail regelen, en per punt een oplossing in de app','Samen één idee kiezen en schetsen','Facts, assumptions en unknowns bijwerken en de belangrijkste markeren','Per testtaak: wat onderzoek je en waarop vraag je door?','Testpersonen uit de doelgroep vragen voor di 29: 3 bij een duo, 4 bij een trio, geen klasgenoten'],'ux12'],
+ ['21:00–23:00','dv','Eigen assets tekenen en in het ontwerp zetten',['Het wedstrijdbord','De bochtsymbolen (U-turn tot 6)','De rallykaart','De intercomhelm'],'dv4']]},
+'2026-12-24':{t:[
+ ['09:00–10:00','pm','Studeren: H3 en H4',null,'pm2'],
+ ['10:00–12:00','dv','Alle teksten overlopen',['De rode stukken','Je AI-vermelding','Claude-reset inzetten (kan tot de 25e)'],'dvtekst'],
+ ['12:00–13:00','dv','Feedback vragen: je Figma-ontwerp doorsturen',['Naar je lector en een medestudent','Vraag om een antwoord vóór ma 28'],'dvfb'],
  ['15:00–21:00','','Werken']]},
 '2026-12-25':{off:'Kerst met familie'},
 '2026-12-26':{off:'Bij opa en oma'},
 '2026-12-27':{off:'Bij opa en oma'},
-'2026-12-28':{t:[
+'2026-12-28':{note:'De UI-blokken gelden alleen als de opdracht binnen is. Anders begin je hier al aan de website.',t:[
+ ['09:00–10:00','pm','Studeren: H5 en H6',null,'pm3'],
  ['10:00–11:00','plan','Weekplanning maken: wat hieronder staat opnieuw verdelen',null,'weekplan'],
  ['11:00–14:00','ux','Testversie van het prototype',['De versie van vóór de pivot bewaren, met een eigen link','De kerntaak klikbaar maken met de nieuwe oplossing (wireframes volstaan)'],'ux3'],
- ['15:00–18:00','dv','Jouw tekeningen maken en erin zetten',['Het wedstrijdbord','De bochtsymbolen (U-turn tot 6)','De rallykaart','De intercomhelm'],'dv4'],
- ['19:00–20:00','ui','UI-opdracht lezen en in stappen verdelen',['Nog niet binnen? Schuif dit door'],'ui0'],
- ['na 20:00','','Vrij']]},
+ ['15:00–16:00','ui','UI-opdracht lezen en in stappen verdelen',['Nog niet binnen? Schuif dit door'],'ui0'],
+ ['16:00–18:00','ui','Prototype van de SaaS afmaken',['Foutroute: S2-E linken','Wizard S1–S8 controleren in licht desktop','Dark desktop','Mobiel, licht en donker'],'ui1'],
+ ['19:00–21:00','ui','Motion in de SaaS',['Smart Animate tussen de wizardstappen','Stepper en voortgangsbalk groeien mee','Mobiele menu-overlay'],'ui2']]},
 '2026-12-29':{t:[
+ ['09:00–10:00','pm','Studeren: H7 en H8',null,'pm4'],
  ['10:00–13:00','ux','Testen met de doelgroep',['Vooraf toestemming vragen voor de opname en het delen met de lectoren','Elke student neemt minstens één test zelf af, met opname','Datum, tester en waarom de persoon tot de doelgroep behoort noteren','Gedrag en citaten apart houden van je interpretatie','Begin- en eindtijd van één doorvraagfragment noteren'],'ux4'],
- ['14:00–18:00','dv','Website bouwen (deel 2): wat Figma niet toont',['De filters','De naalden','Het wiel','Van elke interactie zelf kunnen uitleggen hoe ze werkt'],'dv6b'],
- ['19:00–21:00','dv','Alle teksten overlopen',['De rode stukken','Je AI-vermelding'],'dvtekst'],
- ['na 21:00','','Vrij']]},
-'2026-12-30':{note:'De UI-blokken gelden alleen als de opdracht binnen is. Anders is dit speling.',t:[
+ ['14:00–15:00','dv','Feedback verwerken op pagina 13',null,'dvfbv'],
+ ['15:00–18:00','dv','Website bouwen (deel 1)',['De JSON-bestanden inladen','De start en de kaart'],'dv6a'],
+ ['19:00–21:00','dv','Website bouwen (deel 2)',['De vijf proeven','De finish'],'dv6c']]},
+'2026-12-30':{t:[
+ ['09:00–10:00','pm','Studeren: H9 en H10',null,'pm5'],
  ['10:00–13:00','ux','Analyse en herwerking',['Wat zag je bij meerdere testpersonen? Wat klopt en wat blijft onzeker?','3 tot 5 ontwerpkeuzes, elk met een observatie','Minstens één wijziging klikbaar maken, met voor en na naast elkaar','MVP: wat krijgt voorrang en wat kan wachten?'],'ux5'],
- ['14:00–16:00','ui','Prototype van de SaaS afmaken',['Foutroute: S2-E linken','Wizard S1–S8 controleren in licht desktop','Dark desktop','Mobiel, licht en donker'],'ui1'],
- ['16:00–18:00','ui','Motion in de SaaS',['Smart Animate tussen de wizardstappen','Stepper en voortgangsbalk groeien mee','Mobiele menu-overlay'],'ui2'],
- ['na 18:00','','Vrij']]},
+ ['14:00–18:00','dv','Website bouwen (deel 3): wat Figma niet toont',['De filters','De naalden','Het wiel','Van elke interactie zelf kunnen uitleggen hoe ze werkt'],'dv6b'],
+ ['19:00–21:00','dv','Website testen',['Contrast','Grijswaarden','Tekstgrootte','Links','Op een ander toestel dan het jouwe'],'dv7']]},
 '2026-12-31':{off:'Vrij'},
 '2027-01-01':{off:'Vrij'},
 '2027-01-02':{t:[
- ['10:00–12:00','dv','Website testen',['Contrast','Grijswaarden','Tekstgrootte','Links','Op een ander toestel dan het jouwe'],'dv7'],
- ['13:00–16:00','ux','Overzichts-PDF maken',['PE1, PE2 en PE3: linken of hergebruiken, niet opnieuw maken','Links naar de drie versies van het prototype, de borden en de opnames','Eén kort voorbeeld van AI-gebruik en wat jullie zelf controleerden','Alle links testen in een privévenster'],'ux6'],
- ['16:00–18:00','pm','PM-jury: de ingediende PDF begrijpen (±15 pagina’s)',['Alles rustig lezen','Per hoofdstuk in één zin opschrijven wat er staat en waarom','Noteren wat je nog niet snapt en dat aan Claude vragen'],'jury']]},
+ ['09:00–10:00','pm','Studeren: H11 en H12',null,'pm6'],
+ ['10:00–13:00','ux','Overzichts-PDF maken',['PE1, PE2 en PE3: linken of hergebruiken, niet opnieuw maken','Links naar de drie versies van het prototype, de borden en de opnames','Eén kort voorbeeld van AI-gebruik en wat jullie zelf controleerden','Alle links testen in een privévenster'],'ux6'],
+ ['14:00–15:00','dv','Filmpje opnemen: een volledige rit door je site (.mp4)',null,'dvfilm'],
+ ['15:00–17:00','dv','Eindreflectie schrijven, in je eigen woorden',['Per as een score, een sterk punt en een verbeterpunt','Wat je met de feedback deed','Je belangrijkste les'],'dvrefl'],
+ ['17:00–19:00','pm','PM-jury: de ingediende PDF begrijpen (±15 pagina’s)',['Alles rustig lezen','Per hoofdstuk in één zin opschrijven wat er staat en waarom','Noteren wat je nog niet snapt en dat aan Claude vragen'],'jury']]},
 '2027-01-03':{note:'Morgen is de PM-jury.',t:[
+ ['09:00–10:00','pm','Studeren: H13 en H14',null,'pm7'],
  ['10:00–12:00','pm','PM-jury: oefenen',['Het document uitleggen in je eigen woorden, zonder te kijken','Vragen oefenen met Claude, vooral 8.7 en hybride werken tegenover de risicoaanpak'],'jury2'],
  ['13:00–15:00','ux','Casepresentatie en ZIP klaarzetten',['Aparte PDF: begin, pivot, testmoment, advies','Link naar het prototype in de slides','Opnames comprimeren','ZIP: Klasnaam_Naam_Voornaam','Checklist van de opdracht aflopen'],'ux7'],
- ['15:00–16:00','dv','Feedback vragen op je ontwerp en je site',null,'dvfb'],
- ['16:00–18:00','dv','Eindreflectie schrijven, in je eigen woorden',['Per as een score, een sterk punt en een verbeterpunt','Je belangrijkste les','De feedback vul je daarna nog aan'],'dvrefl']]},
+ ['15:00–17:00','dv','PDF’s maken en ZIP klaarzetten',['Map 03: link, bronbestand en .mp4','ZIP: DeKlerk_Maarten_DataVis_PE4.zip'],'dv8']]},
 '2027-01-04':{t:[
- ['uur volgt','pm','PM-jury',null,'juryd'],
- ['19:00–21:00','dv','Feedback verwerken op pagina 13 en in je eindreflectie',null,'dvfbv'],
- ['21:00–22:00','dv','Filmpje opnemen: een volledige rit door je site (.mp4)',null,'dvfilm']]}
+ ['uur volgt','pm','PM-jury',null,'juryd']]}
 };
 
 // [titel, extra regel, stappen: [tekst, taken] of [tekst, null, datumtekst, sleutel]]
 const PLAN=[
  ['UX PE4','Inleveren uiterlijk zo 17 januari, 23:59. Dossier 50 punten, mondeling 25.',[
-  ['Idee: afspraken zonder chat of mail',['ux1']],['Testplan en testpersonen',['ux2']],['Testversie van het prototype',['ux3']],['Testen met de doelgroep',['ux4']],['Analyse en herwerking',['ux5']],['Overzichts-PDF',['ux6']],['Casepresentatie en ZIP',['ux7']],
+  ['Idee uitwerken en testplan maken',['ux12']],['Testversie van het prototype',['ux3']],['Testen met de doelgroep',['ux4']],['Analyse en herwerking',['ux5']],['Overzichts-PDF',['ux6']],['Casepresentatie en ZIP',['ux7']],
   ['Inleveren op Blackboard (één groepslid)',null,'uiterlijk 17 jan','ux8'],['Mondeling oefenen: 10 min case en demo, 5 min vragen',null,'na de vakantie','ux9']]],
  ['Data vis PE4','Inleveren vóór zo 17 januari. Doel: 25/25.',[
-  ['Website bouwen',['dv6a','dv6b']],['Jouw tekeningen erin zetten',['dv4']],['Alle teksten overlopen',['dvtekst']],['Website testen',['dv7']],['Feedback vragen',['dvfb']],['Eindreflectie schrijven',['dvrefl']],['Feedback verwerken op pagina 13',['dvfbv']],['Filmpje opnemen',['dvfilm']],
-  ['PDF’s maken en ZIP inleveren: DeKlerk_Maarten_DataVis_PE4.zip',null,'vóór 17 jan','dv10'],['Mondeling: site live op je laptop',null,'na de vakantie','dv11']]],
- ['UI PE4','De opdracht komt waarschijnlijk op ma 28 december. Tot dan hoef je niets te doen.',[['Opdracht lezen en in stappen verdelen',['ui0']],['Prototype',['ui1']],['Motion',['ui2']],['Aanvullen wat de opdracht nog vraagt',null,'na de opdracht','ui5'],['Inleveren',null,'datum volgt','ui4']]]
+  ['Eigen assets tekenen',['dv4']],['Alle teksten overlopen',['dvtekst']],['Feedback vragen',['dvfb']],['Feedback verwerken op pagina 13',['dvfbv']],['Website bouwen',['dv6a','dv6c','dv6b']],['Testen',['dv7']],['Filmpje opnemen',['dvfilm']],['Eindreflectie schrijven',['dvrefl']],['PDF’s en ZIP klaarzetten',['dv8']],
+  ['Inleveren',null,'vóór 17 jan','dv10'],['Mondeling: site live op je laptop',null,'na de vakantie','dv11']]],
+ ['UI PE4','De opdracht komt waarschijnlijk op ma 28 december. Tot dan hoef je niets te doen.',[['Opdracht lezen en in stappen verdelen',['ui0']],['Prototype',['ui1']],['Motion',['ui2']],['Aanvullen wat de opdracht nog vraagt',null,'na de opdracht','ui5'],['Inleveren',null,'datum volgt','ui4']]],
+ ['PM','Studeren in 7 dagen, 2 hoofdstukken per dag met de oefentesten. Klaar op zo 3 januari.',[
+  ['H1 en H2',['pm1']],['H3 en H4',['pm2']],['H5 en H6',['pm3']],['H7 en H8',['pm4']],['H9 en H10',['pm5']],['H11 en H12',['pm6']],['H13 en H14',['pm7']],
+  ['Jury: de ingediende PDF begrijpen',['jury']],['Jury: oefenen',['jury2']],['PM-jury',['juryd']]]]
 ];
 
 const VAKL=[
@@ -349,7 +354,6 @@ function habits(d){
  let h=['ig','fb','li'].map((p,i)=>`<label class="pill">${cb(k+'|'+p)} ${['Instagram','Facebook','LinkedIn'][i]}</label>`).join('');
  {
   if(d>=PU0)h+=`<label class="pill pu">${cb(k+'|pu')} ${push(d)} push-ups</label>`;
-  if(pmDag(d))h+=`<label class="pill pu">${cb(k+'|pm')} PM oefenen</label>`;
   const wl=WL(d);
   h+=`<div class="wlab">Water 2 L</div>`+wl.map((w,i)=>`<label class="pill">${cb(k+'|w'+i)} 0,5 L ${w}</label>`).join('');
  }
@@ -359,11 +363,13 @@ function habits(d){
 if(!st.mv||typeof st.mv!=='object')st.mv={};
 const range=(a,b)=>{const r=[];for(let d=a;d<=b;d=add(d,1))r.push(d);return r};
 const short=k=>{const d=mk(k);return DN[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]};
+for(let n=1;n<8;n++)if(st['pmh|'+(2*n-1)]&&st['pmh|'+2*n]){st['pm'+n]=1;delete st['pmh|'+2*n]}
 const TASKS=[];
 Object.keys(P).forEach(k=>{(P[k].t||[]).forEach((t,i)=>{if(t)TASKS.push({key:t[4]||'v9|'+k+'|t'+i,orig:k,i,t})})});
 Object.keys(st.mv).forEach(key=>{const x=TASKS.find(t=>t.key===key);if(!x||st.mv[key]===x.orig)delete st.mv[key]});
 save();
 const where=x=>st.mv[x.key]||x.orig;
+const pmOp=d=>TASKS.filter(x=>/^pm\d$/.test(x.key)&&where(x)===ds(d)).map(x=>x.key);
 const ALLD=range(START,END).map(ds);
 const FEEST={'2026-12-24':' · Kerstavond','2026-12-25':' · Kerstmis','2026-12-31':' · Oudejaar','2027-01-01':' · Nieuwjaar'};
 
@@ -396,12 +402,12 @@ function renderSteps(){
    return `<li class="${ok?'ok':''}"><label><input type="checkbox" id="s-${a}-${b}" data-step="${ks.join(',')}"${ok?' checked':''}><span>${esc(x[0])}</span><em>${esc(w)}</em></label></li>`;
   }).join('');
   return `<div class="sc"><h3>${v[0]}<span>${c} / ${v[2].length}</span></h3>${v[1]?`<p>${esc(v[1])}</p>`:''}<ol>${li}</ol></div>`;
- }).join('')+`<div class="sc"><h3>PM<span>${[...Array(14)].filter((_,i)=>st['pmh|'+(i+1)]).length} / 14</span></h3><p>Elke dag een beetje, zonder schema. Vink een hoofdstuk af als de oefentest goed gaat.</p><div class="chap">${[...Array(14)].map((_,i)=>`<label class="pill">${cb('pmh|'+(i+1))} H${i+1}</label>`).join('')}</div></div>`;
+ }).join('');
 }
 document.addEventListener('change',e=>{
  const i=e.target;if(!i.matches||!i.matches('input[data-step]'))return;
  i.dataset.step.split(',').forEach(k=>{if(i.checked)st[k]=1;else delete st[k]});
- const id=i.id;save();renderDays();document.getElementById(id).focus({preventScroll:true});
+ const id=i.id;save();renderDays();upGrid();document.getElementById(id).focus({preventScroll:true});
 });
 function renderDays(){
  const y=window.scrollY;
@@ -417,7 +423,7 @@ function renderDays(){
 function moveTo(key,day){
  const x=TASKS.find(t=>t.key===key);if(!x||!day)return;
  if(day===x.orig)delete st.mv[key];else st.mv[key]=day;
- save();renderDays();
+ save();renderDays();upGrid();
  const el=document.querySelector(`li[data-key="${key}"]`);
  if(el){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1200)}
 }
@@ -447,7 +453,7 @@ document.addEventListener('drop',e=>{
 document.addEventListener('change',e=>{
  const s=e.target;if(s.matches&&s.matches('select[data-mv]'))moveTo(s.dataset.mv,s.value);
 });
-document.getElementById('resetMv').addEventListener('click',()=>{st.mv={};save();renderDays()});
+document.getElementById('resetMv').addEventListener('click',()=>{st.mv={};save();renderDays();upGrid()});
 const tdb=document.getElementById('toggleDone');
 function applyDone(){document.body.classList.toggle('hidedone',!st.showDone);tdb.textContent=st.showDone?'Afgevinkte taken verbergen':'Afgevinkte taken tonen'}
 tdb.addEventListener('click',()=>{st.showDone=!st.showDone;save();applyDone()});
@@ -480,7 +486,7 @@ const ALL=range(START,END);
 function upGrid(){
  const tk=ds(new Date());
  let h='<div></div>'+ALL.map(d=>`<div class="dh${d.getDay()===0?' sun':''}" title="${d.getDate()} ${MON[d.getMonth()]}">${d.getDate()}</div>`).join('');
- const rows=[['Posts',d=>['ig','fb','li'].map(p=>ds(d)+'|'+p),d=>d>=HAB0],['Push-ups',d=>[ds(d)+'|pu'],d=>d>=PU0],['PM',d=>[ds(d)+'|pm'],pmDag],['Water',d=>[0,1,2,3].map(i=>ds(d)+'|w'+i),d=>d>=HAB0]];
+ const rows=[['Posts',d=>['ig','fb','li'].map(p=>ds(d)+'|'+p),d=>d>=HAB0],['Push-ups',d=>[ds(d)+'|pu'],d=>d>=PU0],['PM',pmOp,d=>pmOp(d).length],['Water',d=>[0,1,2,3].map(i=>ds(d)+'|w'+i),d=>d>=HAB0]];
  let pu=0,w=0,po=0,pt=0;
  rows.forEach(r=>{
   h+=`<div class="rl">${r[0]}</div>`;
@@ -503,7 +509,7 @@ document.addEventListener('change',e=>{
  save();
  const li=i.closest('li');if(li&&li.querySelector('input')===i)li.classList.toggle('ok',i.checked);
  const day=i.closest('.day');if(day)upDay(day);
- if(i.dataset.k.startsWith('pmh|')||i.closest('.tasks')){const id=i.id;renderSteps();if(id.startsWith('c-pmh'))document.getElementById(id).focus({preventScroll:true})}
+ if(i.closest('.tasks'))renderSteps();
  upGrid();
 });
 document.querySelectorAll('.day').forEach(upDay);
